@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChatInsight from '../../components/insights/ChatInsight';
+import { getLocaleFromUrl } from '../../lib/i18n';
+
+const locale = getLocaleFromUrl(Astro.url);
+const isKo = locale === 'ko';
+
+const title = isKo ? 'AI 커피 시장 인사이트' : 'AI Coffee Market Insights';
+const description = isKo
+  ? 'SCA·ICO·세계은행 데이터 기반 커피 시장 실시간 분석. 가격 동향, 생산량, 공정무역 현황을 AI와 대화하며 탐색하세요.'
+  : 'Real-time coffee market analysis powered by SCA, ICO & World Bank data. Explore price trends, production stats, and fair trade insights with AI.';
+---
+
+<BaseLayout {title} {description} {locale}>
+  <!-- Hero -->
+  <section class="bg-roast-900 text-cream-50 py-16">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <div class="text-5xl mb-4">☕</div>
+      <h1 class="font-display text-4xl font-bold mb-3">
+        {isKo ? 'AI 커피 시장 인사이트' : 'AI Coffee Market Insights'}
+      </h1>
+      <p class="text-roast-300 text-lg max-w-2xl mx-auto">
+        {isKo
+          ? 'SCA, ICO, 세계은행의 실제 데이터를 분석하여 커피 시장 트렌드, 가격 동향, 생산량 통계를 AI와 대화하며 탐색하세요.'
+          : 'Explore coffee market trends, price dynamics, and production statistics through conversation, powered by real data from SCA, ICO, and World Bank.'}
+      </p>
+    </div>
+  </section>
+
+  <!-- Data Sources Info -->
+  <section class="bg-roast-800 text-cream-50 py-6">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="flex flex-wrap justify-center gap-6 text-sm text-roast-300">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-grove-400 inline-block"></span>
+          {isKo ? 'ICO 생산·수출 통계' : 'ICO Production & Export Stats'}
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-grove-400 inline-block"></span>
+          {isKo ? '세계은행 원자재 가격' : 'World Bank Commodity Prices'}
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-grove-400 inline-block"></span>
+          {isKo ? '커피 선물 시세 (Yahoo Finance)' : 'Coffee Futures (Yahoo Finance)'}
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-grove-400 inline-block"></span>
+          {isKo ? '업계 뉴스 RSS' : 'Industry News RSS'}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chat Interface -->
+  <section class="py-12 bg-cream-50">
+    <div class="max-w-3xl mx-auto px-6">
+      <ChatInsight
+        apiUrl="http://localhost:8000"
+        locale={locale}
+        client:load
+      />
+
+      <!-- Backend Setup Instructions -->
+      <div class="mt-8 bg-white border border-roast-200 rounded-xl p-6 text-sm text-roast-600">
+        <h3 class="font-semibold text-roast-800 mb-3 flex items-center gap-2">
+          <span>🔧</span>
+          {isKo ? '백엔드 서버 설정 방법' : 'Backend Server Setup'}
+        </h3>
+        <div class="space-y-3">
+          <div>
+            <p class="font-medium text-roast-700 mb-1">
+              {isKo ? '1. 의존성 설치' : '1. Install dependencies'}
+            </p>
+            <code class="block bg-roast-50 rounded px-3 py-2 text-xs font-mono text-roast-800">
+              cd coffee-rag && pip install -r requirements.txt
+            </code>
+          </div>
+          <div>
+            <p class="font-medium text-roast-700 mb-1">
+              {isKo ? '2. HuggingFace 토큰 설정 (.env)' : '2. Set HuggingFace token (.env)'}
+            </p>
+            <code class="block bg-roast-50 rounded px-3 py-2 text-xs font-mono text-roast-800">
+              HF_TOKEN=your_token_here
+            </code>
+          </div>
+          <div>
+            <p class="font-medium text-roast-700 mb-1">
+              {isKo ? '3. 데이터 수집 및 인덱싱' : '3. Crawl data & index'}
+            </p>
+            <code class="block bg-roast-50 rounded px-3 py-2 text-xs font-mono text-roast-800">
+              python run_pipeline.py
+            </code>
+          </div>
+          <div>
+            <p class="font-medium text-roast-700 mb-1">
+              {isKo ? '4. API 서버 실행' : '4. Start API server'}
+            </p>
+            <code class="block bg-roast-50 rounded px-3 py-2 text-xs font-mono text-roast-800">
+              python -m uvicorn api.main:app --reload
+            </code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-12 bg-white border-t border-roast-100">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="font-display text-2xl font-bold text-roast-900 text-center mb-10">
+        {isKo ? '어떻게 작동하나요?' : 'How does it work?'}
+      </h2>
+      <div class="grid md:grid-cols-4 gap-6">
+        {[
+          {
+            icon: '🕷️',
+            title: isKo ? '데이터 수집' : 'Data Collection',
+            desc: isKo ? 'ICO, 세계은행, Yahoo Finance에서 3년치 커피 가격·생산량·뉴스 크롤링' : 'Crawls 3 years of coffee prices, production stats, and news from ICO, World Bank & Yahoo Finance',
+          },
+          {
+            icon: '🧮',
+            title: isKo ? '벡터 임베딩' : 'Vector Embedding',
+            desc: isKo ? 'BGE-M3 다국어 모델로 데이터를 의미론적 벡터로 변환하여 ChromaDB에 저장' : 'Converts data to semantic vectors using BGE-M3 multilingual model, stored in ChromaDB',
+          },
+          {
+            icon: '🔍',
+            title: isKo ? '유사도 검색' : 'Similarity Search',
+            desc: isKo ? '질문과 관련도가 높은 데이터를 코사인 유사도로 실시간 검색' : 'Retrieves most relevant documents via cosine similarity in real-time',
+          },
+          {
+            icon: '🤖',
+            title: isKo ? 'AI 답변 생성' : 'AI Answer Generation',
+            desc: isKo ? 'Qwen2.5-72B가 검색된 데이터를 바탕으로 구체적인 시장 인사이트 생성' : 'Qwen2.5-72B generates specific market insights grounded in retrieved data',
+          },
+        ].map(({ icon, title: t, desc }) => (
+          <div class="text-center">
+            <div class="text-4xl mb-3">{icon}</div>
+            <h3 class="font-semibold text-roast-800 mb-2">{t}</h3>
+            <p class="text-sm text-roast-500">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

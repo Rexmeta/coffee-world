@@ -1,0 +1,37 @@
+name: "Coffee Libre"
+type: "independent"
+city: "Seoul"
+city_ko: "서울"
+country: "South Korea"
+country_ko: "한국"
+coordinates: [37.5493, 126.9211]
+address: "서울 마포구 와우산로29나길 10"
+website: "https://coffeelibe.com"
+instagram: "@coffeelibe"
+specialties:
+  - "World Coffee Research"
+  - "Anaerobic & Experimental Processing"
+  - "Barista Championship Coffees"
+specialties_ko:
+  - "실험적 가공법 커피"
+  - "혐기성 발효 커피"
+  - "대회용 커피"
+originSourcing:
+  - "colombia-huila"
+  - "ethiopia-yirgacheffe"
+  - "panama-boquete"
+priceRange: "$$$"
+scores:
+  coffeeQuality: 9.7
+  sourcing: 9.8
+  atmosphere: 8.5
+  valueForMoney: 7.0
+heroImage: "/images/cafes/coffee-libre.jpg"
+description: "Coffee Libre is one of Korea's most innovative specialty coffee companies, founded by World Barista Championship competitor Seo-Pil Hong. They are known for pushing the boundaries of coffee processing with experimental anaerobic fermentation methods and are deeply involved in origin sourcing research."
+description_ko: "세계 바리스타 챔피언십 참가자 홍서필이 창립한 한국 최고의 혁신적 스페셜티 커피 기업입니다. 혐기성 발효 등 실험적 가공법의 경계를 밀어붙이며, 원산지 소싱 연구에도 깊이 관여합니다."
+openingHours: "매일 12:00-21:00"
+tags:
+  - "혁신적"
+  - "스페셜티"
+  - "홍대"
+  - "실험적"

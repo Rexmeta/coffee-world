@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { getLocaleFromUrl, t, getScoreLabel, getScoreClass, type Locale } from '../../lib/i18n';
+
+export async function getStaticPaths() {
+  const coffees = await getCollection('coffees');
+  return coffees.map(c => ({ params: { slug: c.id }, props: { coffee: c } }));
+}
+
+const { coffee } = Astro.props;
+const locale: Locale = getLocaleFromUrl(Astro.url);
+const { Content } = await render(coffee);
+const d = coffee.data;
+
+const displayName = locale === 'ko' ? d.name_ko : d.name;
+const displayNotes = locale === 'ko' ? d.tastingNotes_ko : d.tastingNotes;
+const scoreClass = getScoreClass(d.compositeScore);
+const scoreLabel = getScoreLabel(d.compositeScore, locale);
+
+const roastLabel = t(locale, `recommendations.roastLabels.${d.roastLevel}`);
+const processLabel = t(locale, `recommendations.processLabels.${d.process}`);
+---
+
+<BaseLayout title={displayName} locale={locale}>
+  <!-- Hero -->
+  <div class="relative bg-roast-900 text-cream-50 py-12 px-4 overflow-hidden">
+    <img src={d.heroImage} alt={displayName} class="absolute inset-0 w-full h-full object-cover opacity-20" onerror="this.style.display='none'" />
+    <div class="relative max-w-5xl mx-auto">
+      <a href="/recommendations/" class="text-roast-400 text-sm hover:text-roast-200 mb-4 inline-block">← {t(locale, 'recommendations.title')}</a>
+      <div class="flex items-start gap-6 flex-wrap">
+        <div class="flex-1">
+          <h1 class="font-display text-3xl md:text-4xl font-bold text-cream-50 mb-2">{displayName}</h1>
+          <p class="text-roast-300 text-lg">{d.roaster}</p>
+          <div class="flex gap-2 mt-3 flex-wrap">
+            <span class="text-sm bg-roast-700 text-roast-200 px-3 py-1 rounded-full">{roastLabel}</span>
+            <span class="text-sm bg-roast-700 text-roast-200 px-3 py-1 rounded-full">{processLabel}</span>
+            <span class="text-sm bg-roast-700 text-roast-200 px-3 py-1 rounded-full">{d.harvestYear}</span>
+          </div>
+        </div>
+        <!-- Score Badge -->
+        <div class={`${scoreClass} rounded-2xl px-6 py-4 text-center shadow-xl`}>
+          <div class="text-4xl font-bold">{d.compositeScore}</div>
+          <div class="text-sm font-medium opacity-90">{scoreLabel}</div>
+          <div class="text-xs opacity-75 mt-0.5">SCA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 py-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
+    <!-- Content -->
+    <div class="lg:col-span-2">
+      <!-- Tasting Notes -->
+      <section class="mb-8">
+        <h2 class="font-display text-xl font-bold text-roast-900 mb-3">{t(locale, 'recommendations.tastingNotes')}</h2>
+        <div class="flex flex-wrap gap-2">
+          {displayNotes.map(note => (
+            <span class="bg-grove-100 text-grove-700 border border-grove-200 px-3 py-1 rounded-full text-sm font-medium">
+              {note}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      <!-- Score Breakdown -->
+      <section class="mb-8">
+        <h2 class="font-display text-xl font-bold text-roast-900 mb-4">
+          {locale === 'ko' ? '세부 점수' : 'Score Breakdown'}
+        </h2>
+        <div class="space-y-3">
+          {[
+            ['fragrance', d.scores.fragrance],
+            ['flavor', d.scores.flavor],
+            ['aftertaste', d.scores.aftertaste],
+            ['acidity', d.scores.acidity],
+            ['body', d.scores.body],
+            ['balance', d.scores.balance],
+            ['sweetness', d.scores.sweetness],
+          ].map(([key, val]) => (
+            <div class="flex items-center gap-3">
+              <span class="text-sm text-roast-500 w-24 shrink-0">
+                {locale === 'ko'
+                  ? { fragrance:'향기', flavor:'풍미', aftertaste:'여운', acidity:'산미', body:'바디', balance:'밸런스', sweetness:'단맛' }[String(key)]
+                  : { fragrance:'Fragrance', flavor:'Flavor', aftertaste:'Aftertaste', acidity:'Acidity', body:'Body', balance:'Balance', sweetness:'Sweetness' }[String(key)]}
+              </span>
+              <div class="flex-1 bg-roast-100 rounded-full h-2.5">
+                <div class="bg-roast-600 h-2.5 rounded-full" style={`width: ${(Number(val) / 10) * 100}%`} />
+              </div>
+              <span class="text-sm font-bold text-roast-700 w-10 text-right">{Number(val).toFixed(1)}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Review Content -->
+      <section class="prose prose-roast max-w-none">
+        <Content />
+      </section>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="space-y-5">
+      <!-- Best For -->
+      <div class="bg-roast-50 rounded-xl p-5">
+        <h3 class="font-semibold text-roast-800 mb-3">{t(locale, 'recommendations.bestFor')}</h3>
+        <div class="flex flex-wrap gap-2">
+          {d.bestFor.map(method => (
+            <span class="text-sm border border-roast-300 text-roast-600 px-3 py-1 rounded-full">
+              {t(locale, `recommendations.brewLabels.${method}`)}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Drinking Window -->
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
+        <h3 class="font-semibold text-amber-800 mb-2">🗓 {t(locale, 'recommendations.drinkingWindow')}</h3>
+        <p class="text-sm text-amber-700">
+          {t(locale, 'recommendations.peakDays', { from: d.drinkingWindow.peakDays[0], to: d.drinkingWindow.peakDays[1] })}
+        </p>
+        <p class="text-xs text-amber-600 mt-1">
+          {locale === 'ko' ? `로스팅 후 ${d.drinkingWindow.freshRoastDays}일 이내 음용 권장` : `Best within ${d.drinkingWindow.freshRoastDays} days of roast`}
+        </p>
+      </div>
+
+      <!-- Price -->
+      <div class="bg-white border border-roast-200 rounded-xl p-5">
+        <h3 class="font-semibold text-roast-800 mb-2">{t(locale, 'recommendations.priceTier')}</h3>
+        <p class="text-lg font-bold text-roast-700">{t(locale, `recommendations.priceTierLabels.${d.priceTier}`)}</p>
+        {d.pricePerCupKRW && (
+          <p class="text-sm text-roast-500">~{d.pricePerCupKRW.toLocaleString()}원/잔</p>
+        )}
+      </div>
+
+      <!-- Buy Links -->
+      {d.purchaseLinks && d.purchaseLinks.length > 0 && (
+        <div class="space-y-2">
+          {d.purchaseLinks.map(link => (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block w-full text-center bg-roast-800 hover:bg-roast-700 text-cream-50 px-4 py-3 rounded-xl font-semibold transition-colors"
+            >
+              {link.vendor}에서 구매 →
+            </a>
+          ))}
+        </div>
+      )}
+    </aside>
+  </div>
+</BaseLayout>

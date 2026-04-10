@@ -1,0 +1,36 @@
+name: "Onbeans Coffee"
+type: "independent"
+city: "Seoul"
+city_ko: "서울"
+country: "South Korea"
+country_ko: "한국"
+coordinates: [37.5658, 126.9230]
+address: "서울 마포구 연남로5길 8"
+instagram: "@onbeans"
+specialties:
+  - "Gesha & Competition Coffees"
+  - "Precise Extraction Focus"
+  - "Coffee Science Approach"
+specialties_ko:
+  - "게이샤 & 대회 커피"
+  - "정밀 추출 중심"
+  - "커피 과학적 접근"
+originSourcing:
+  - "panama-boquete"
+  - "ethiopia-yirgacheffe"
+  - "colombia-huila"
+priceRange: "$$$$"
+scores:
+  coffeeQuality: 9.9
+  sourcing: 9.5
+  atmosphere: 8.0
+  valueForMoney: 6.5
+heroImage: "/images/cafes/onbeans.jpg"
+description: "Onbeans is Seoul's destination for competition-grade and rare coffees, particularly known for their collection of Panamanian Gesha lots. Their scientific approach to extraction — using precision scales, temperature control, and TDS measurement — ensures every cup is served at its theoretical best."
+description_ko: "온빈스는 대회급 희귀 커피, 특히 파나마 게이샤 컬렉션으로 유명한 서울의 커피 성지입니다. 정밀 저울, 온도 제어, TDS 측정 등 과학적 추출 접근으로 모든 잔을 이론적 최상의 상태로 제공합니다."
+openingHours: "화-일 12:00-21:00 (월 휴무)"
+tags:
+  - "게이샤"
+  - "대회 커피"
+  - "연남동"
+  - "고급"

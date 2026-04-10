@@ -1,0 +1,41 @@
+name: "Boquete"
+name_ko: "보케테"
+country: "Panama"
+country_ko: "파나마"
+continent: "Americas"
+coordinates: [8.78, -82.44]
+altitude:
+  min: 1200
+  max: 1800
+harvestMonths: [12, 1, 2, 3]
+processingMethods:
+  - natural
+  - washed
+  - anaerobic
+mainVarietals:
+  - "Gesha"
+  - "Bourbon"
+  - "Caturra"
+flavorProfile:
+  primaryNotes:
+    - "Tropical Fruit"
+    - "Jasmine"
+    - "Peach"
+    - "Black Tea"
+  primaryNotes_ko:
+    - "열대과일"
+    - "자스민"
+    - "복숭아"
+    - "홍차"
+  acidity: 8
+  body: 5
+  sweetness: 9
+supplyChain:
+  certifications:
+    - direct-trade
+  avgFarmGatePriceUSD: 18.00
+  exporters:
+    - "Best of Panama"
+heroImage: "/images/origins/panama-boquete.jpg"
+description: "Panama's Boquete region is home to the world's most expensive and coveted coffee: Gesha (also spelled Geisha). Discovered in Ethiopia's Kaffa forests and brought to Panama via Costa Rica, the Gesha varietal found its perfect terroir in Boquete's cool, misty highlands. Winning the Best of Panama competition for the first time in 2004, it has since broken world auction records multiple times, with a single pound fetching over $1,000 at auction."
+description_ko: "파나마 보케테 지역은 세계에서 가장 비싸고 희귀한 커피인 게이샤(게샤)의 고향입니다. 에티오피아 카파 숲에서 발견되어 코스타리카를 거쳐 파나마에 정착한 게이샤 품종은 보케테의 서늘하고 안개 낀 고원에서 최적의 테루아를 만났습니다. 2004년 베스트 오브 파나마에서 처음 우승한 후 수차례 세계 경매 최고가를 경신했으며, 파운드당 100만원을 넘기기도 했습니다."

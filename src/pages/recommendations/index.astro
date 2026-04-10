@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { getLocaleFromUrl, t, type Locale } from '../../lib/i18n';
+import FilterPanel from '../../components/recommendations/FilterPanel';
+
+const locale: Locale = getLocaleFromUrl(Astro.url);
+const coffees = await getCollection('coffees');
+
+const coffeeData = coffees.map(c => ({
+  id: c.id,
+  name: c.data.name,
+  name_ko: c.data.name_ko,
+  roaster: c.data.roaster,
+  compositeScore: c.data.compositeScore,
+  tastingNotes: c.data.tastingNotes,
+  tastingNotes_ko: c.data.tastingNotes_ko,
+  roastLevel: c.data.roastLevel,
+  process: c.data.process,
+  bestFor: c.data.bestFor,
+  recommendedFor: c.data.recommendedFor,
+  priceTier: c.data.priceTier,
+  pricePerCupKRW: c.data.pricePerCupKRW,
+  heroImage: c.data.heroImage,
+  scores: c.data.scores,
+}));
+---
+
+<BaseLayout
+  title={t(locale, 'recommendations.title')}
+  description={t(locale, 'recommendations.subtitle')}
+  locale={locale}
+>
+  <!-- Header -->
+  <div class="bg-roast-900 text-cream-50 py-12 px-4">
+    <div class="max-w-7xl mx-auto">
+      <h1 class="font-display text-4xl font-bold mb-2">{t(locale, 'recommendations.title')}</h1>
+      <p class="text-roast-300 text-lg">{t(locale, 'recommendations.subtitle')}</p>
+    </div>
+  </div>
+
+  <!-- Wine-like Score Guide -->
+  <div class="bg-cream-50 border-b border-roast-100 py-6 px-4">
+    <div class="max-w-7xl mx-auto">
+      <p class="text-sm text-roast-500 mb-3">
+        {locale === 'ko' ? '점수 등급 안내 (SCA 기준)' : 'Score Tiers (SCA Methodology)'}
+      </p>
+      <div class="flex gap-6 flex-wrap">
+        {[
+          { range: '90-100', label: locale === 'ko' ? '최상급' : 'Exceptional', cls: 'score-exceptional' },
+          { range: '85-89', label: locale === 'ko' ? '우수' : 'Excellent', cls: 'score-excellent' },
+          { range: '80-84', label: locale === 'ko' ? '양호' : 'Very Good', cls: 'score-verygood' },
+        ].map(tier => (
+          <div class="flex items-center gap-2">
+            <span class={`${tier.cls} text-xs px-2 py-0.5 rounded-full font-bold text-white`}>{tier.range}</span>
+            <span class="text-sm text-roast-600">{tier.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter Panel (React Island) + Results -->
+  <section class="py-10 px-4">
+    <div class="max-w-7xl mx-auto">
+      <FilterPanel coffees={coffeeData} locale={locale} client:load />
+    </div>
+  </section>
+</BaseLayout>

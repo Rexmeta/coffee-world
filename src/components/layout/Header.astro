@@ -1,0 +1,195 @@
+---
+import { t, localePath, type Locale } from '../../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const currentPath = Astro.url.pathname;
+
+const navItems = [
+  { key: 'origins',         href: '/origins/' },
+  { key: 'supplyChain',     href: '/supply-chain/' },
+  { key: 'ethics',          href: '/ethics/' },
+  { key: 'recommendations', href: '/recommendations/' },
+  { key: 'cafes',           href: '/cafes/' },
+  { key: 'encyclopedia',    href: '/encyclopedia/' },
+  { key: 'insights',        href: '/insights/' },
+] as const;
+---
+
+<header id="site-header">
+  <nav class="max-w-[var(--max-width)] mx-auto px-6 h-16 flex items-center justify-between">
+    <!-- Logo -->
+    <a href={localePath('/', locale)} class="logo flex items-center gap-2.5 shrink-0">
+      <span class="text-xl leading-none">☕</span>
+      <span class="font-display text-lg font-bold">
+        {locale === 'ko' ? '커피 월드' : 'Coffee World'}
+      </span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <ul class="hidden lg:flex items-center gap-0.5">
+      {navItems.map(({ key, href }) => {
+        const isActive = currentPath.startsWith(localePath(href, locale));
+        return (
+          <li>
+            <a
+              href={localePath(href, locale)}
+              class={`nav-link px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                isActive ? 'nav-link-active' : ''
+              }`}
+            >
+              {t(locale, `nav.${key}`)}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+
+    <!-- Right Side -->
+    <div class="flex items-center gap-3">
+      <a
+        href={locale === 'ko' ? `/en${currentPath}` : currentPath.replace(/^\/en/, '') || '/'}
+        class="lang-btn text-xs px-3 py-1.5 rounded-full border transition-colors"
+        aria-label="Switch language"
+      >
+        {locale === 'ko' ? 'EN' : '한국어'}
+      </a>
+
+      <button
+        id="mobile-menu-btn"
+        class="lg:hidden p-2 rounded-lg transition-colors"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+      >
+        <svg id="icon-open"  class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu hidden lg:hidden border-t">
+    <ul class="max-w-[var(--max-width)] mx-auto px-6 py-3 space-y-0.5">
+      {navItems.map(({ key, href }) => (
+        <li>
+          <a
+            href={localePath(href, locale)}
+            class="block px-3 py-2.5 rounded-lg text-sm font-medium nav-link"
+          >
+            {t(locale, `nav.${key}`)}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<style>
+  #site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    color: var(--color-cream-50);
+    transition:
+      background 350ms var(--ease-out),
+      backdrop-filter 350ms var(--ease-out),
+      box-shadow 350ms var(--ease-out),
+      transform 350ms var(--ease-out),
+      border-color 350ms var(--ease-out);
+    border-bottom: 1px solid transparent;
+  }
+
+  #site-header.scrolled {
+    background: rgba(13, 5, 0, 0.82);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom-color: rgba(201, 144, 96, 0.12);
+    box-shadow: 0 1px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  #site-header.hidden-up {
+    transform: translateY(-100%);
+  }
+
+  .logo { color: var(--color-cream-50); }
+  .logo:hover { opacity: 0.8; }
+
+  .nav-link {
+    color: rgba(253, 248, 243, 0.65);
+  }
+  .nav-link:hover {
+    color: var(--color-cream-50);
+    background: rgba(201, 144, 96, 0.1);
+  }
+  .nav-link-active {
+    color: var(--color-cream-50);
+    background: rgba(201, 144, 96, 0.15);
+  }
+
+  .lang-btn {
+    color: rgba(253, 248, 243, 0.6);
+    border-color: rgba(201, 144, 96, 0.3);
+  }
+  .lang-btn:hover {
+    color: var(--color-cream-50);
+    border-color: rgba(201, 144, 96, 0.6);
+  }
+
+  #mobile-menu-btn {
+    color: rgba(253, 248, 243, 0.7);
+  }
+  #mobile-menu-btn:hover {
+    background: rgba(201, 144, 96, 0.1);
+    color: var(--color-cream-50);
+  }
+
+  .mobile-menu {
+    border-color: rgba(201, 144, 96, 0.12);
+    background: rgba(13, 5, 0, 0.95);
+    backdrop-filter: blur(20px);
+  }
+</style>
+
+<script>
+  const header = document.getElementById('site-header');
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  /* ─── Scroll behavior ──────────────────────────── */
+  let lastY = 0;
+  let ticking = false;
+
+  function onScroll() {
+    const y = window.scrollY;
+    if (!header) return;
+
+    header.classList.toggle('scrolled', y > 40);
+    header.classList.toggle('hidden-up', y > lastY && y > 200);
+
+    lastY = y;
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(onScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  /* ─── Mobile menu ──────────────────────────────── */
+  mobileBtn?.addEventListener('click', () => {
+    const isOpen = !mobileMenu?.classList.contains('hidden');
+    mobileMenu?.classList.toggle('hidden', isOpen);
+    mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+    iconOpen?.classList.toggle('hidden', !isOpen);
+    iconClose?.classList.toggle('hidden', isOpen);
+  });
+</script>

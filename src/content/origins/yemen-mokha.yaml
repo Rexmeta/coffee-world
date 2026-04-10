@@ -1,0 +1,40 @@
+name: "Mokha"
+name_ko: "모카"
+country: "Yemen"
+country_ko: "예멘"
+continent: "Africa"
+coordinates: [14.80, 43.25]
+altitude:
+  min: 1500
+  max: 2500
+harvestMonths: [10, 11, 12]
+processingMethods:
+  - natural
+mainVarietals:
+  - "Tuffahi"
+  - "Udaini"
+  - "Dawairi"
+  - "Khulani"
+flavorProfile:
+  primaryNotes:
+    - "Wine"
+    - "Blueberry"
+    - "Dark Fruit"
+    - "Spice"
+  primaryNotes_ko:
+    - "와인"
+    - "블루베리"
+    - "다크 과일"
+    - "스파이스"
+  acidity: 8
+  body: 9
+  sweetness: 7
+supplyChain:
+  certifications:
+    - organic
+  avgFarmGatePriceUSD: 12.00
+  exporters:
+    - "Port of Hodeidah"
+heroImage: "/images/origins/yemen-mokha.jpg"
+description: "Yemen is where coffee cultivation began, and the ancient port city of Mokha gave the world the word 'mocha'. For centuries, all coffee exported globally passed through this port. Today, Yemeni coffees remain unique: grown by smallholder farmers in terraced mountain gardens, naturally processed on rooftops, and produced using methods unchanged for 500 years. The conflict in Yemen has made these coffees both rare and precious — each purchase directly supports farming families."
+description_ko: "예멘은 커피 재배가 시작된 곳이며, 고대 항구 도시 모카는 '모카'라는 단어를 세상에 선물했습니다. 수백 년간 전 세계 커피가 이 항구를 통해 수출되었습니다. 오늘날 예멘 커피는 산중 계단식 밭에서 소농들이 재배하고, 지붕 위에서 자연 건조하는 500년 전 방식 그대로 생산됩니다. 예멘의 분쟁으로 인해 이 커피들은 희귀하고 소중해졌으며, 구매 한 잔이 곧 농부 가족을 위한 직접 지원입니다."

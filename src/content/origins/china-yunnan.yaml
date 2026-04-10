@@ -1,0 +1,46 @@
+name: "Yunnan"
+name_ko: "윈난"
+country: "China"
+country_ko: "중국"
+continent: "Asia-Pacific"
+coordinates: [23.05, 101.00]
+altitude:
+  min: 1000
+  max: 1900
+harvestMonths: [10, 11, 12, 1, 2, 3]
+processingMethods:
+  - washed
+  - natural
+  - honey
+mainVarietals:
+  - "Catimor"
+  - "Bourbon"
+  - "Typica"
+  - "Catuaí"
+flavorProfile:
+  primaryNotes:
+    - "Milk Chocolate"
+    - "Brown Sugar"
+    - "Walnut"
+    - "Mandarin"
+  primaryNotes_ko:
+    - "밀크 초콜릿"
+    - "흑설탕"
+    - "호두"
+    - "만다린 오렌지"
+  acidity: 5
+  body: 6
+  sweetness: 7
+supplyChain:
+  certifications:
+    - organic
+    - direct-trade
+  avgFarmGatePriceUSD: 2.10
+  exporters:
+    - "Yunnan Coffee Exchange (YCE)"
+    - "COFCO Coffee (中粮咖啡)"
+    - "Simao Coffee Group (思茅咖啡集团)"
+heroImage: "/images/origins/china-yunnan.jpg"
+description: "China's Yunnan Province — best known for Pu'er tea — has quietly become one of the most intriguing new frontiers in specialty coffee. Straddling the Tropic of Cancer at elevations up to 1,900 meters, Yunnan shares striking geographic parallels with Ethiopia and Colombia. Coffee cultivation here dates to 1952, but the specialty movement only accelerated after Starbucks began sourcing from the region in 2012. Today, a new generation of Yunnan farmers, backed by cooperatives and direct-trade roasters, is moving beyond commodity Catimor toward micro-lot Bourbon and Typica with remarkable results: clean, sweet cups with soft acidity, milk chocolate depth, and a delicate nuttiness that reflects the volcanic red soils of the Pu'er highlands. With China now the world's 12th largest producer and its domestic specialty market exploding, Yunnan coffees that once left the country entirely are increasingly prized at home — making this one of the few origins where you compete with local demand."
+description_ko: "보이차(普洱茶)로 세계적으로 유명한 중국 윈난성은 스페셜티 커피의 새로운 개척지로 조용히 떠오르고 있습니다. 북회귀선에 걸쳐 해발 1,900m까지 펼쳐진 윈난의 고원은 에티오피아, 콜롬비아와 놀랍도록 유사한 지형적 조건을 갖추고 있습니다. 커피 재배는 1952년 시작됐지만, 스타벅스가 2012년 이 지역에서 원두를 소싱하기 시작하면서 스페셜티 운동이 본격화됐습니다. 현재는 직거래 로스터리들과 협력한 신세대 농부들이 카티모르를 넘어 부르봉과 티피카 마이크로랏을 생산하며 인상적인 성과를 거두고 있습니다. 보이 고원의 화산성 붉은 토양에서 자란 윈난 커피는 부드러운 산미, 밀크 초콜릿의 깊이, 섬세한 견과류 풍미가 특징입니다. 중국 국내 스페셜티 시장이 급성장하면서 국내 수요와 경쟁해야 하는 몇 안 되는 산지 중 하나가 됐습니다."
+seoDescription: "중국 윈난 커피 — 보이 고원에서 생산되는 밀크 초콜릿, 흑설탕, 견과류 풍미의 아시아 신흥 스페셜티 커피"

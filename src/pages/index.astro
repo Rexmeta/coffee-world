@@ -1,0 +1,277 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { getLocaleFromUrl, t, type Locale } from '../lib/i18n';
+import OriginCard from '../components/origins/OriginCard.astro';
+import CoffeeScoreCard from '../components/recommendations/CoffeeScoreCard.astro';
+
+const locale: Locale = getLocaleFromUrl(Astro.url);
+
+const origins = await getCollection('origins');
+const coffees = await getCollection('coffees');
+
+const featuredOrigins = origins
+  .sort((a, b) => b.data.flavorProfile.acidity - a.data.flavorProfile.acidity)
+  .slice(0, 3);
+
+const topCoffees = coffees
+  .sort((a, b) => b.data.compositeScore - a.data.compositeScore)
+  .slice(0, 3);
+
+const features = [
+  {
+    icon: '🗺',
+    title: locale === 'ko' ? '원산지 지도'  : 'Origins Map',
+    desc:  locale === 'ko' ? '세계 커피 벨트의 산지와 풍미 특성 탐색' : 'Explore the global coffee belt',
+    href:  '/origins/',
+  },
+  {
+    icon: '⛓',
+    title: locale === 'ko' ? '공급망 추적'  : 'Supply Chain',
+    desc:  locale === 'ko' ? '농장 출하가부터 카페 가격까지 한눈에'   : 'Farm gate to café price, visualized',
+    href:  '/supply-chain/',
+  },
+  {
+    icon: '🌿',
+    title: locale === 'ko' ? '공정무역'      : 'Fair Trade',
+    desc:  locale === 'ko' ? '인증 기준과 윤리적 소싱 정보'           : 'Certifications & ethical sourcing',
+    href:  '/ethics/',
+  },
+  {
+    icon: '☕',
+    title: locale === 'ko' ? 'SCA 리뷰'     : 'SCA Reviews',
+    desc:  locale === 'ko' ? 'SCA 기준 객관적 점수와 전문가 추천'      : 'Objective scores & expert picks',
+    href:  '/recommendations/',
+  },
+] as const;
+
+const stats = [
+  { value: origins.length,                           label: locale === 'ko' ? '원산지'     : 'Origins' },
+  { value: coffees.length,                           label: locale === 'ko' ? '커피 리뷰'  : 'Reviews' },
+  { value: (await getCollection('cafes')).length,    label: locale === 'ko' ? '카페'       : 'Cafes' },
+];
+---
+
+<BaseLayout
+  title={t(locale, 'site.title')}
+  description={t(locale, 'site.tagline')}
+  locale={locale}
+>
+
+  <!-- ━━━ HERO ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <section class="relative bg-roast-950 text-cream-50 overflow-hidden" style="min-height: calc(100svh - 64px);">
+
+    <!-- Background: warm radial glow -->
+    <div
+      class="absolute inset-0 pointer-events-none"
+      style="background:
+        radial-gradient(ellipse 60% 70% at 10% 60%, rgba(107,58,31,0.28) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 50% at 85% 15%, rgba(45,18,0,0.45) 0%, transparent 55%);"
+      aria-hidden="true"
+    />
+
+    <!-- Content -->
+    <div class="relative max-w-[var(--max-width)] mx-auto px-6 flex flex-col justify-center" style="min-height: calc(100svh - 64px); padding-top: 6rem; padding-bottom: 6rem;">
+      <div class="max-w-3xl">
+
+        <!-- Eyebrow -->
+        <p
+          class="animate-fade-up text-roast-300 font-medium mb-6"
+          style="--delay: 0ms; font-size: var(--text-small); letter-spacing: var(--tracking-wide); text-transform: uppercase;"
+        >
+          {t(locale, 'site.tagline')}
+        </p>
+
+        <!-- Headline -->
+        <h1
+          class="animate-fade-up font-display font-bold text-cream-50 mb-7"
+          style="--delay: 80ms; font-size: var(--text-hero); letter-spacing: var(--tracking-tight); line-height: 1.06;"
+        >
+          {locale === 'ko' ? (
+            <>커피를 와인처럼<br /><span class="text-roast-300">이해하세요</span></>
+          ) : (
+            <>Understand Coffee<br /><span class="text-roast-300">Like Wine</span></>
+          )}
+        </h1>
+
+        <!-- Sub -->
+        <p
+          class="animate-fade-up text-roast-200 mb-10 max-w-xl"
+          style="--delay: 160ms; font-size: var(--text-h3); line-height: 1.55; font-weight: 300;"
+        >
+          {t(locale, 'home.hero.sub')}
+        </p>
+
+        <!-- CTA -->
+        <div class="animate-fade-up flex gap-3 flex-wrap" style="--delay: 240ms;">
+          <a href="/origins/" class="btn-primary">
+            {locale === 'ko' ? '원산지 탐색' : 'Explore Origins'} →
+          </a>
+          <a href="/recommendations/" class="btn-secondary">
+            {locale === 'ko' ? '커피 추천 보기' : 'See Recommendations'}
+          </a>
+        </div>
+
+        <!-- Stats row -->
+        <div class="animate-fade-up flex gap-8 mt-14" style="--delay: 320ms;">
+          {stats.map(({ value, label }) => (
+            <div>
+              <div class="text-cream-50 font-display font-bold" style="font-size: var(--text-h2); letter-spacing: var(--tracking-tight);">{value}</div>
+              <div class="text-roast-400 mt-0.5" style="font-size: var(--text-small); letter-spacing: var(--tracking-wide); text-transform: uppercase;">{label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div
+        class="animate-fade-up absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        style="--delay: 500ms;"
+        aria-hidden="true"
+      >
+        <span class="text-roast-500" style="font-size: 10px; letter-spacing: var(--tracking-wide); text-transform: uppercase;">Scroll</span>
+        <div class="scroll-line" />
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ━━━ FEATURES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <section class="bg-cream-50" style="padding-top: var(--space-section); padding-bottom: var(--space-section);">
+    <div class="max-w-[var(--max-width)] mx-auto px-6">
+
+      <div class="max-w-[var(--content-width)] mb-14 fade-up">
+        <p class="text-roast-400 font-medium mb-3" style="font-size: var(--text-small); letter-spacing: var(--tracking-wide); text-transform: uppercase;">
+          {locale === 'ko' ? '무엇을 제공하나요' : 'What We Offer'}
+        </p>
+        <h2 class="font-display font-bold text-roast-900" style="font-size: var(--text-h2);">
+          {locale === 'ko' ? '소비자 중심의 커피 정보' : 'Coffee Data, Consumer-First'}
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {features.map(({ icon, title, desc, href }, i) => (
+          <a
+            href={href}
+            class="fade-up group block bg-white rounded-[var(--radius-lg)] p-7 border border-roast-100 card-hover"
+            style={`--stagger-delay: ${i * 70}ms`}
+          >
+            <div class="text-3xl mb-5 transition-transform duration-300 group-hover:scale-110 inline-block">{icon}</div>
+            <h3 class="font-semibold text-roast-900 mb-2" style="font-size: var(--text-h3);">{title}</h3>
+            <p class="text-roast-500 leading-relaxed" style="font-size: var(--text-small);">{desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ━━━ FEATURED ORIGINS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <section class="bg-roast-50" style="padding-top: var(--space-section); padding-bottom: var(--space-section);">
+    <div class="max-w-[var(--max-width)] mx-auto px-6">
+
+      <div class="flex justify-between items-end mb-12 fade-up">
+        <div>
+          <p class="text-roast-400 font-medium mb-2" style="font-size: var(--text-small); letter-spacing: var(--tracking-wide); text-transform: uppercase;">
+            {locale === 'ko' ? '원산지' : 'Origins'}
+          </p>
+          <h2 class="font-display font-bold text-roast-900" style="font-size: var(--text-h2);">
+            {t(locale, 'home.featuredOrigins')}
+          </h2>
+        </div>
+        <a
+          href="/origins/"
+          class="chip shrink-0"
+        >
+          {locale === 'ko' ? '전체 보기 →' : 'View all →'}
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {featuredOrigins.map((origin, i) => (
+          <div class="fade-up" style={`--stagger-delay: ${i * 90}ms`}>
+            <OriginCard id={origin.id} locale={locale} {...origin.data} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ━━━ TOP RECOMMENDATIONS ━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <section class="bg-cream-50" style="padding-top: var(--space-section); padding-bottom: var(--space-section);">
+    <div class="max-w-[var(--max-width)] mx-auto px-6">
+
+      <div class="flex justify-between items-end mb-12 fade-up">
+        <div>
+          <p class="text-roast-400 font-medium mb-2" style="font-size: var(--text-small); letter-spacing: var(--tracking-wide); text-transform: uppercase;">
+            {locale === 'ko' ? '이번 주 추천' : 'Top Picks'}
+          </p>
+          <h2 class="font-display font-bold text-roast-900" style="font-size: var(--text-h2);">
+            {t(locale, 'home.topPicks')}
+          </h2>
+        </div>
+        <a href="/recommendations/" class="chip shrink-0">
+          {locale === 'ko' ? '전체 보기 →' : 'View all →'}
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {topCoffees.map((coffee, i) => (
+          <div class="fade-up" style={`--stagger-delay: ${i * 90}ms`}>
+            <CoffeeScoreCard id={coffee.id} locale={locale} {...coffee.data} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ━━━ SUPPLY CHAIN CTA ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <section class="relative bg-roast-900 text-cream-50 overflow-hidden" style="padding-top: var(--space-section); padding-bottom: var(--space-section);">
+
+    <div
+      class="absolute inset-0 pointer-events-none"
+      style="background: radial-gradient(ellipse 50% 80% at 90% 50%, rgba(107,58,31,0.2) 0%, transparent 60%);"
+      aria-hidden="true"
+    />
+
+    <div class="relative max-w-[var(--content-width)] mx-auto px-6 text-center fade-up">
+
+      <p class="text-roast-400 font-medium mb-4" style="font-size: var(--text-small); letter-spacing: var(--tracking-wide); text-transform: uppercase;">
+        {locale === 'ko' ? '공급망 이야기' : 'Supply Chain Story'}
+      </p>
+
+      <h2 class="font-display font-bold text-cream-50 mb-5" style="font-size: var(--text-h1);">
+        {locale === 'ko' ? '한 잔의 여정' : 'The Journey of a Cup'}
+      </h2>
+
+      <p class="text-roast-300 mb-10 leading-relaxed" style="font-size: var(--text-h3); font-weight: 300;">
+        {locale === 'ko'
+          ? '농장 출하가 $2에서 카페 판매가 7,000원까지 — 커피 공급망의 진실을 알아보세요'
+          : 'From $2 farm gate to $6 café price — understand the full supply chain story'}
+      </p>
+
+      <!-- Pipeline -->
+      <div class="flex justify-center items-center gap-2 flex-wrap mb-10">
+        {(locale === 'ko'
+          ? ['농장', '가공', '수출', '수입', '로스팅', '소매', '소비자']
+          : ['Farm', 'Processing', 'Export', 'Import', 'Roasting', 'Retail', 'Consumer']
+        ).map((stage, i, arr) => (
+          <span class="flex items-center gap-2">
+            <span
+              class="text-cream-50 font-medium px-3 py-1 rounded-full border border-roast-700"
+              style="font-size: var(--text-small);"
+            >{stage}</span>
+            {i < arr.length - 1 && <span class="text-roast-700 text-xs">→</span>}
+          </span>
+        ))}
+      </div>
+
+      <a href="/supply-chain/" class="btn-primary">
+        {locale === 'ko' ? '공급망 자세히 보기' : 'Explore Supply Chain'} →
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>

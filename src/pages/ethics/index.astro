@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { getLocaleFromUrl, t, type Locale } from '../../lib/i18n';
+
+const locale: Locale = getLocaleFromUrl(Astro.url);
+
+const certifications = [
+  {
+    key: 'fair-trade',
+    icon: '🤝',
+    color: 'border-blue-300 bg-blue-50',
+    iconBg: 'bg-blue-100',
+    title: locale === 'ko' ? '공정무역 (Fair Trade)' : 'Fair Trade',
+    what: locale === 'ko' ? '소농에게 최소 보장 가격($1.80/lb)과 지역사회 발전 프리미엄($0.20/lb) 지급' : 'Guarantees minimum price ($1.80/lb) + community premium ($0.20/lb) to smallholder farmers',
+    limit: locale === 'ko' ? '대형 농장은 제외, 가격 기준이 스페셜티 시장 가격보다 낮을 수 있음' : 'Excludes large estates; floor price may be below specialty market price',
+    who: 'Fairtrade International, Fair Trade USA',
+    strength: 8,
+  },
+  {
+    key: 'organic',
+    icon: '🌿',
+    color: 'border-green-300 bg-green-50',
+    iconBg: 'bg-green-100',
+    title: locale === 'ko' ? '유기농 (Organic)' : 'Organic',
+    what: locale === 'ko' ? '합성 농약·비료·GMO 사용 금지, 토양 건강 보호' : 'Prohibits synthetic pesticides, fertilizers, GMO. Protects soil health',
+    limit: locale === 'ko' ? '가격 혜택이 농부에게 직접 전달된다는 보장 없음, 인증 비용 부담 있음' : 'No guarantee price premium reaches farmers; certification cost burden',
+    who: 'USDA NOP, EU Organic',
+    strength: 7,
+  },
+  {
+    key: 'rainforest-alliance',
+    icon: '🐸',
+    color: 'border-lime-300 bg-lime-50',
+    iconBg: 'bg-lime-100',
+    title: locale === 'ko' ? '레인포레스트 얼라이언스' : 'Rainforest Alliance',
+    what: locale === 'ko' ? '생태계 보호, 노동자 권리, 농업 효율성 통합 접근. 생물다양성 보전에 집중' : 'Integrated approach: ecosystem protection, worker rights, farm efficiency. Biodiversity focus',
+    limit: locale === 'ko' ? '최저 가격 보장 없음, 가격보다 환경 기준에 집중' : 'No price floor guarantee; focuses on practices more than price',
+    who: 'Rainforest Alliance',
+    strength: 7,
+  },
+  {
+    key: 'direct-trade',
+    icon: '🌱',
+    color: 'border-emerald-300 bg-emerald-50',
+    iconBg: 'bg-emerald-100',
+    title: locale === 'ko' ? '다이렉트 트레이드 (Direct Trade)' : 'Direct Trade',
+    what: locale === 'ko' ? '로스터가 농부와 직접 계약, 공정무역보다 높은 가격 지불. 관계와 품질 중심' : 'Roaster contracts directly with farmers, paying above fair trade prices. Relationship and quality focused',
+    limit: locale === 'ko' ? '공식 인증 없음 — 브랜드 주장을 신뢰해야 함. 투명성이 브랜드마다 다름' : 'No official certification — depends on brand trust. Transparency varies by brand',
+    who: locale === 'ko' ? '각 로스터 자체 기준' : 'Individual roaster standards',
+    strength: 9,
+  },
+  {
+    key: 'bird-friendly',
+    icon: '🐦',
+    color: 'border-sky-300 bg-sky-50',
+    iconBg: 'bg-sky-100',
+    title: locale === 'ko' ? '버드 프렌들리' : 'Bird-Friendly',
+    what: locale === 'ko' ? '그늘 재배(Shade-grown) 필수, 유기농 포함. 철새 서식지 보전에 가장 강력한 인증' : 'Requires shade-grown cultivation + organic certification. Strongest cert for migratory bird habitat',
+    limit: locale === 'ko' ? '매우 높은 기준으로 인증 농장이 적음, 희귀한 커피' : 'Very strict standards mean few certified farms; niche product',
+    who: 'Smithsonian Migratory Bird Center',
+    strength: 9,
+  },
+];
+---
+
+<BaseLayout
+  title={t(locale, 'ethics.title')}
+  description={t(locale, 'ethics.subtitle')}
+  locale={locale}
+>
+  <!-- Header -->
+  <div class="bg-grove-900 text-cream-50 py-12 px-4">
+    <div class="max-w-7xl mx-auto">
+      <h1 class="font-display text-4xl font-bold mb-2">{t(locale, 'ethics.title')}</h1>
+      <p class="text-grove-200 text-lg">{t(locale, 'ethics.subtitle')}</p>
+    </div>
+  </div>
+
+  <!-- Key Message -->
+  <div class="bg-grove-50 border-b border-grove-200 py-8 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-grove-800 text-lg leading-relaxed">
+        {locale === 'ko'
+          ? '세계 커피 농부 약 1억 2,500만 명 중 대부분은 빈곤선 근처에서 생활합니다. 우리가 매일 마시는 커피 한 잔의 선택이 생산지의 삶을 바꿀 수 있습니다.'
+          : 'About 125 million people worldwide depend on coffee for their livelihoods, with most living near the poverty line. Your daily coffee choice can change lives at origin.'}
+      </p>
+    </div>
+  </div>
+
+  <!-- Certifications -->
+  <section class="py-12 px-4">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="font-display text-2xl font-bold text-roast-900 mb-2">
+        {locale === 'ko' ? '주요 인증 제도 비교' : 'Major Certification Comparison'}
+      </h2>
+      <p class="text-roast-500 text-sm mb-8">
+        {locale === 'ko' ? '높은 점수 = 농부에게 더 직접적인 혜택' : 'Higher score = more direct benefit to farmers'}
+      </p>
+      <div class="space-y-5">
+        {certifications.map(cert => (
+          <div class={`border-2 rounded-xl p-6 ${cert.color}`}>
+            <div class="flex items-start gap-4">
+              <div class={`${cert.iconBg} rounded-full p-3 text-2xl shrink-0`}>
+                {cert.icon}
+              </div>
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-2 flex-wrap">
+                  <h3 class="font-bold text-roast-800 text-lg">{cert.title}</h3>
+                  <div class="flex gap-1 ml-auto">
+                    {Array.from({ length: 10 }, (_, i) => (
+                      <div class={`w-2 h-4 rounded-sm ${i < cert.strength ? 'bg-grove-500' : 'bg-roast-200'}`} />
+                    ))}
+                  </div>
+                </div>
+                <p class="text-roast-700 text-sm mb-2">✅ {cert.what}</p>
+                <p class="text-roast-500 text-sm mb-2">⚠️ {cert.limit}</p>
+                <p class="text-roast-400 text-xs">
+                  {locale === 'ko' ? '인증 기관: ' : 'Certifier: '}{cert.who}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Choose -->
+  <section class="py-12 px-4 bg-roast-900 text-cream-50">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display text-2xl font-bold mb-6">
+        {locale === 'ko' ? '소비자 행동 가이드' : 'Consumer Action Guide'}
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {[
+          {
+            step: '1',
+            title: locale === 'ko' ? '인증 확인' : 'Check Certifications',
+            desc: locale === 'ko' ? '공정무역, 유기농, 레인포레스트 등 인증 라벨을 확인하세요. 없더라도 다이렉트 트레이드 로스터일 수 있습니다.' : 'Look for Fair Trade, Organic, Rainforest Alliance labels. Absence may mean direct trade.',
+          },
+          {
+            step: '2',
+            title: locale === 'ko' ? '투명성 확인' : 'Check Transparency',
+            desc: locale === 'ko' ? '좋은 로스터는 농장 이름, 지불 가격, 방문 일정을 공개합니다. 이 정보가 있는 브랜드를 선택하세요.' : 'Good roasters publish farm names, prices paid, and visit schedules. Choose brands with this info.',
+          },
+          {
+            step: '3',
+            title: locale === 'ko' ? '스페셜티 선택' : 'Choose Specialty',
+            desc: locale === 'ko' ? 'SCA 80점 이상 스페셜티 커피는 품질이 높아 더 높은 가격을 정당화하며, 농부에게 더 많은 수익이 돌아갑니다.' : 'SCA 80+ specialty coffees justify higher prices through quality, returning more revenue to farmers.',
+          },
+        ].map(item => (
+          <div class="bg-roast-800 rounded-xl p-5">
+            <div class="w-8 h-8 rounded-full bg-grove-500 text-white text-sm font-bold flex items-center justify-center mb-3">
+              {item.step}
+            </div>
+            <h3 class="font-semibold text-cream-50 mb-2">{item.title}</h3>
+            <p class="text-roast-300 text-sm">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

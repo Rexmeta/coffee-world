@@ -1,0 +1,18 @@
+name: "Peet's Coffee"
+wave: "2nd"
+foundedYear: 1966
+headquarters: "Emeryville, USA"
+globalLocations: 350
+koreaLocations: 0
+sourcing: "Direct Relationships with farms"
+sourcingTransparency: "high"
+certifications:
+  - "Fair Trade (일부)"
+  - "Rainforest Alliance (일부)"
+signatureDrink: "Major Dickason's Blend, Baridi Blend Cold Brew"
+signatureDrink_ko: "메이저 딕슨 블렌드, 바리디 블렌드 콜드브루"
+priceRange: "$$"
+description: "Often called 'the grandfather of American specialty coffee', Peet's Coffee was founded by Alfred Peet, who also mentored the founders of Starbucks. Known for darker roasts and meticulous attention to sourcing quality, Peet's bridges the gap between mass-market coffee and true specialty. Their subscription service and grocery presence make quality coffee accessible to home brewers."
+description_ko: "'미국 스페셜티 커피의 할아버지'로 불리는 피츠 커피는 스타벅스 창업자들을 가르친 알프레드 피츠가 설립했습니다. 다크 로스트와 소싱 품질에 대한 철저한 주의로 알려져 있으며, 대중 시장 커피와 스페셜티 사이의 간극을 메웁니다."
+website: "https://www.peetscoffee.com"
+heroImage: "/images/chains/peet-coffee.jpg"

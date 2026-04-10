@@ -1,0 +1,36 @@
+name: "Beansome"
+type: "independent"
+city: "Seoul"
+city_ko: "서울"
+country: "South Korea"
+country_ko: "한국"
+coordinates: [37.5195, 127.0380]
+address: "서울 강남구 학동로4길 22"
+instagram: "@beansome.kr"
+specialties:
+  - "Fair Trade & Organic Focus"
+  - "Light Roast Single Origin"
+  - "Educational Tasting Flights"
+specialties_ko:
+  - "공정무역 & 유기농 중심"
+  - "라이트 로스트 싱글 오리진"
+  - "테이스팅 플라이트"
+originSourcing:
+  - "peru-cajamarca"
+  - "honduras-copan"
+  - "colombia-huila"
+priceRange: "$$"
+scores:
+  coffeeQuality: 8.8
+  sourcing: 9.5
+  atmosphere: 9.0
+  valueForMoney: 8.5
+heroImage: "/images/cafes/beansome.jpg"
+description: "Beansome specializes in ethically sourced coffees from certified farms, offering an educational approach to coffee consumption. Their tasting flight menu lets customers compare coffees from different origins side-by-side, making it perfect for coffee education."
+description_ko: "인증 농장에서 윤리적으로 소싱된 커피를 전문으로 하며, 교육적 접근방식으로 커피를 소개합니다. 테이스팅 플라이트 메뉴로 다양한 원산지 커피를 나란히 비교할 수 있어 커피 입문자들에게 최적입니다."
+openingHours: "월-토 10:00-20:00 (일 휴무)"
+tags:
+  - "공정무역"
+  - "교육적"
+  - "강남"
+  - "테이스팅"

@@ -1,0 +1,43 @@
+name: "Cajamarca"
+name_ko: "카하마르카"
+country: "Peru"
+country_ko: "페루"
+continent: "Americas"
+coordinates: [-7.16, -78.51]
+altitude:
+  min: 1400
+  max: 2000
+harvestMonths: [6, 7, 8, 9]
+processingMethods:
+  - washed
+  - honey
+mainVarietals:
+  - "Typica"
+  - "Bourbon"
+  - "Caturra"
+flavorProfile:
+  primaryNotes:
+    - "Lime"
+    - "Milk Chocolate"
+    - "Caramel"
+    - "Honey"
+  primaryNotes_ko:
+    - "라임"
+    - "밀크 초콜릿"
+    - "카라멜"
+    - "꿀"
+  acidity: 6
+  body: 6
+  sweetness: 8
+supplyChain:
+  certifications:
+    - fair-trade
+    - organic
+    - bird-friendly
+  avgFarmGatePriceUSD: 2.10
+  exporters:
+    - "Cocla"
+    - "APROCEL"
+heroImage: "/images/origins/peru-cajamarca.jpg"
+description: "Peru's Cajamarca region is one of the world's most certified coffee origins, with a majority of farms holding organic, fair trade, and bird-friendly certifications. The shade-grown coffees of Cajamarca are produced by indigenous farming communities using sustainable, low-impact methods. The result is a gentle, approachable coffee with bright citrus and caramel notes — an ethical choice that doesn't compromise on quality."
+description_ko: "페루 카하마르카는 세계에서 인증 취득률이 가장 높은 커피 산지 중 하나로, 대부분의 농장이 유기농, 공정무역, 버드 프렌들리 인증을 보유하고 있습니다. 원주민 농업 공동체가 그늘 재배로 생산하는 이 커피는 지속가능한 방식으로 만들어지며, 밝은 시트러스와 카라멜 풍미로 윤리적 선택이 품질을 포기하지 않아도 된다는 것을 보여줍니다."

@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { getLocaleFromUrl, type Locale } from '../../lib/i18n';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('encyclopedia');
+  return entries.map(e => ({ params: { slug: e.id }, props: { entry: e } }));
+}
+
+const { entry } = Astro.props;
+const locale: Locale = getLocaleFromUrl(Astro.url);
+const { Content } = await render(entry);
+
+const displayTitle = locale === 'ko' ? entry.data.title_ko : entry.data.title;
+const displaySummary = locale === 'ko' ? entry.data.summary_ko : entry.data.summary;
+---
+
+<BaseLayout title={displayTitle} description={displaySummary} locale={locale}>
+  <div class="bg-roast-900 text-cream-50 py-10 px-4">
+    <div class="max-w-3xl mx-auto">
+      <a href="/encyclopedia/" class="text-roast-400 text-sm hover:text-roast-200 mb-4 inline-block">← {locale === 'ko' ? '백과사전' : 'Encyclopedia'}</a>
+      <h1 class="font-display text-4xl font-bold">{displayTitle}</h1>
+      <p class="text-roast-300 mt-2">{displaySummary}</p>
+    </div>
+  </div>
+
+  <article class="max-w-3xl mx-auto px-4 py-10 prose prose-roast">
+    <Content />
+  </article>
+</BaseLayout>

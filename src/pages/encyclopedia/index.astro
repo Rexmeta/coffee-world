@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { getLocaleFromUrl, t, type Locale } from '../../lib/i18n';
+
+const locale: Locale = getLocaleFromUrl(Astro.url);
+const entries = await getCollection('encyclopedia');
+
+const byCategory: Record<string, typeof entries> = {};
+for (const e of entries) {
+  const c = e.data.category;
+  if (!byCategory[c]) byCategory[c] = [];
+  byCategory[c].push(e);
+}
+
+const categoryIcons: Record<string, string> = {
+  processing: '⚙️',
+  varietal: '🌱',
+  roast: '🔥',
+  brewing: '☕',
+  certification: '✅',
+  general: '📖',
+};
+---
+
+<BaseLayout
+  title={t(locale, 'encyclopedia.title')}
+  description={t(locale, 'encyclopedia.subtitle')}
+  locale={locale}
+>
+  <div class="bg-roast-900 text-cream-50 py-12 px-4">
+    <div class="max-w-7xl mx-auto">
+      <h1 class="font-display text-4xl font-bold mb-2">{t(locale, 'encyclopedia.title')}</h1>
+      <p class="text-roast-300 text-lg">{t(locale, 'encyclopedia.subtitle')}</p>
+    </div>
+  </div>
+
+  <section class="py-12 px-4">
+    <div class="max-w-5xl mx-auto space-y-10">
+      {Object.entries(byCategory).map(([category, items]) => (
+        <div>
+          <h2 class="font-display text-xl font-bold text-roast-900 mb-4 flex items-center gap-2">
+            <span>{categoryIcons[category]}</span>
+            {t(locale, `encyclopedia.categories.${category}`)}
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {items.map(item => (
+              <a
+                href={`/encyclopedia/${item.id}/`}
+                class="block p-5 bg-white rounded-xl border border-roast-100 shadow-sm hover:shadow-md hover:border-roast-300 transition-all"
+              >
+                <h3 class="font-semibold text-roast-800 mb-1">
+                  {locale === 'ko' ? item.data.title_ko : item.data.title}
+                </h3>
+                <p class="text-sm text-roast-500 line-clamp-2">
+                  {locale === 'ko' ? item.data.summary_ko : item.data.summary}
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,35 @@
+name: "Momos Coffee"
+type: "independent"
+city: "Seoul"
+city_ko: "서울"
+country: "South Korea"
+country_ko: "한국"
+coordinates: [37.5622, 126.9760]
+address: "서울 서대문구 연희로11나길 5"
+instagram: "@momoscoffee"
+specialties:
+  - "Kenya Coffee"
+  - "Washed Process Single Origin"
+  - "Precision Pour-Over"
+specialties_ko:
+  - "케냐 커피 전문"
+  - "워시드 싱글 오리진"
+  - "정밀 푸어오버"
+originSourcing:
+  - "kenya-nyeri"
+  - "ethiopia-yirgacheffe"
+priceRange: "$$"
+scores:
+  coffeeQuality: 9.8
+  sourcing: 9.5
+  atmosphere: 8.0
+  valueForMoney: 8.5
+heroImage: "/images/cafes/momos.jpg"
+description: "A small, focused specialty coffee shop in Yeonsinnae, Momos Coffee is run by seasoned baristas who are passionate about Kenyan coffees. Their pour-over game is exceptional, and they regularly feature rare Kenyan lots that are difficult to find elsewhere in Korea."
+description_ko: "연신내에 위치한 작고 집중적인 스페셜티 커피 숍입니다. 케냐 커피에 특화된 전문 바리스타들이 운영하며, 국내에서 찾기 어려운 희귀 케냐 로트를 정기적으로 선보입니다. 푸어오버 실력이 탁월합니다."
+openingHours: "화-일 11:00-21:00 (월 휴무)"
+tags:
+  - "케냐 전문"
+  - "스페셜티"
+  - "연신내"
+  - "소규모"

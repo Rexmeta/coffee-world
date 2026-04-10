@@ -1,0 +1,37 @@
+name: "Terarosa Coffee"
+type: "chain-local"
+city: "Seoul"
+city_ko: "서울"
+country: "South Korea"
+country_ko: "한국"
+coordinates: [37.5240, 127.0475]
+address: "서울 강남구 학동로97길 27 (강남 플래그십)"
+website: "https://www.terarosa.com"
+instagram: "@terarosa.coffee"
+specialties:
+  - "Signature Blend Espresso"
+  - "Single Origin Drip"
+  - "Korean Specialty Roastery"
+specialties_ko:
+  - "시그니처 블렌드 에스프레소"
+  - "싱글 오리진 드립"
+  - "국내 대표 스페셜티 로스터리"
+originSourcing:
+  - "ethiopia-yirgacheffe"
+  - "colombia-huila"
+  - "brazil-cerrado"
+priceRange: "$$$"
+scores:
+  coffeeQuality: 9.2
+  sourcing: 8.8
+  atmosphere: 9.5
+  valueForMoney: 8.0
+heroImage: "/images/cafes/terarosa.jpg"
+description: "One of Korea's leading specialty coffee chains, Terarosa operates both as a café and a roastery. Known for their impressive café spaces (especially the original Gangneung location), they offer consistently high-quality specialty coffee across multiple locations in Seoul and beyond."
+description_ko: "한국의 대표적인 스페셜티 커피 체인으로, 카페와 로스터리를 함께 운영합니다. 인상적인 카페 공간(특히 강릉 본점)으로 유명하며, 서울을 비롯한 여러 지점에서 일관된 고품질 스페셜티 커피를 제공합니다."
+openingHours: "매일 09:00-22:00"
+tags:
+  - "국내 체인"
+  - "스페셜티"
+  - "강남"
+  - "로스터리"

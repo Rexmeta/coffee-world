@@ -1,0 +1,41 @@
+name: "Nyeri"
+name_ko: "니에리"
+country: "Kenya"
+country_ko: "케냐"
+continent: "Africa"
+coordinates: [-0.42, 36.95]
+altitude:
+  min: 1600
+  max: 2000
+harvestMonths: [10, 11, 12, 6, 7, 8]
+processingMethods:
+  - washed
+mainVarietals:
+  - "SL28"
+  - "SL34"
+  - "Ruiru 11"
+  - "Batian"
+flavorProfile:
+  primaryNotes:
+    - "Blackcurrant"
+    - "Tomato"
+    - "Grapefruit"
+    - "Black Tea"
+  primaryNotes_ko:
+    - "블랙커런트"
+    - "토마토"
+    - "자몽"
+    - "홍차"
+  acidity: 10
+  body: 7
+  sweetness: 6
+supplyChain:
+  certifications:
+    - direct-trade
+  avgFarmGatePriceUSD: 4.50
+  exporters:
+    - "Nairobi Coffee Exchange"
+    - "Kenya Coffee Producers and Traders Association"
+heroImage: "/images/origins/kenya-nyeri.jpg"
+description: "Nyeri sits at the foot of Mount Kenya and produces some of the most intensely flavored coffees in the world. The combination of volcanic red soil, the SL28 and SL34 varietals, and the meticulous Kenyan washed process creates a cup that is boldly acidic, almost wine-like in complexity. Kenyan AA grade beans from Nyeri are among the most sought-after at international auctions."
+description_ko: "케냐산 기슭에 자리한 니에리는 세계에서 가장 강렬한 풍미의 커피를 생산합니다. 화산성 붉은 토양, SL28/SL34 품종, 그리고 케냐의 정교한 워시드 가공법이 결합되어 와인을 연상시키는 강한 산미와 블랙커런트 풍미를 만들어냅니다. 니에리 AA 등급 커피는 국제 경매에서 최고가에 거래됩니다."

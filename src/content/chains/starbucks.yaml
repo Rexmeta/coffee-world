@@ -1,0 +1,18 @@
+name: "Starbucks"
+wave: "2nd"
+foundedYear: 1971
+headquarters: "Seattle, USA"
+globalLocations: 36000
+koreaLocations: 1900
+sourcing: "C.A.F.E. Practices (Coffee and Farmer Equity)"
+sourcingTransparency: "medium"
+certifications:
+  - "C.A.F.E. Practices"
+  - "Fair Trade (일부 블렌드)"
+signatureDrink: "Frappuccino, Caramel Macchiato"
+signatureDrink_ko: "프라푸치노, 카라멜 마키아또"
+priceRange: "$$$"
+description: "The world's largest coffeehouse chain, Starbucks democratized espresso-based drinks globally and defined the 'second wave' of coffee culture. While not focused on single-origin specialty coffees, their C.A.F.E. Practices program supports ethical sourcing across 99% of their supply chain. Their scale means consistent quality and accessibility worldwide."
+description_ko: "세계 최대 커피 체인으로, 에스프레소 음료를 전 세계에 대중화시키며 커피 2세대 문화를 정의했습니다. 싱글 오리진 스페셜티에 집중하지는 않지만, C.A.F.E. 프랙티시스 프로그램을 통해 공급망의 99%에서 윤리적 소싱을 실현합니다. 전 세계 어디서나 일관된 품질을 제공하는 것이 최대 강점입니다."
+website: "https://www.starbucks.com"
+heroImage: "/images/chains/starbucks.jpg"

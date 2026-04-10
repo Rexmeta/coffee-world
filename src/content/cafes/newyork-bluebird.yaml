@@ -1,0 +1,36 @@
+name: "Blue Bottle Coffee (Williamsburg)"
+type: "chain-global"
+chainSlug: "blue-bottle"
+city: "New York"
+city_ko: "뉴욕"
+country: "USA"
+country_ko: "미국"
+coordinates: [40.7140, -73.9611]
+address: "160 Berry St, Brooklyn, NY 11249"
+website: "https://bluebottlecoffee.com"
+specialties:
+  - "Single Origin Pour-Over"
+  - "New Orleans Iced Coffee"
+  - "Seasonal Espresso Menu"
+specialties_ko:
+  - "싱글 오리진 푸어오버"
+  - "뉴올리언스 아이스드 커피"
+  - "시즌 에스프레소"
+originSourcing:
+  - "ethiopia-yirgacheffe"
+  - "colombia-huila"
+priceRange: "$$$"
+scores:
+  coffeeQuality: 9.0
+  sourcing: 9.0
+  atmosphere: 9.0
+  valueForMoney: 7.5
+heroImage: "/images/cafes/blue-bottle-williamsburg.jpg"
+description: "Blue Bottle's Williamsburg location in Brooklyn occupies a beautiful industrial space and is a pilgrimage destination for coffee lovers visiting New York. Their pour-over bar is the heart of the experience, where baristas carefully brew each cup to order with precision and care."
+description_ko: "브루클린 윌리엄스버그의 블루보틀 매장은 아름다운 산업 공간에 자리하며, 뉴욕을 방문하는 커피 애호가들의 순례지입니다. 푸어오버 바에서 바리스타가 정성스럽게 한 잔씩 추출하는 것이 이 매장의 핵심 경험입니다."
+openingHours: "매일 07:00-18:00"
+tags:
+  - "글로벌 체인"
+  - "뉴욕"
+  - "브루클린"
+  - "푸어오버"

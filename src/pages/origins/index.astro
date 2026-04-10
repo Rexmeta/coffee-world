@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { getLocaleFromUrl, t, type Locale } from '../../lib/i18n';
+import OriginCard from '../../components/origins/OriginCard.astro';
+import WorldMap from '../../components/origins/WorldMap';
+
+const locale: Locale = getLocaleFromUrl(Astro.url);
+const origins = await getCollection('origins');
+
+const mapOrigins = origins.map(o => ({
+  id: o.id,
+  name: o.data.name,
+  name_ko: o.data.name_ko,
+  country: o.data.country,
+  country_ko: o.data.country_ko,
+  coordinates: o.data.coordinates,
+  flavorProfile: o.data.flavorProfile,
+  supplyChain: o.data.supplyChain,
+}));
+
+const byContinent: Record<string, typeof origins> = {};
+for (const o of origins) {
+  const c = o.data.continent;
+  if (!byContinent[c]) byContinent[c] = [];
+  byContinent[c].push(o);
+}
+---
+
+<BaseLayout
+  title={t(locale, 'origins.title')}
+  description={t(locale, 'origins.subtitle')}
+  locale={locale}
+>
+  <!-- Page Header -->
+  <div class="bg-roast-900 text-cream-50 py-12 px-4">
+    <div class="max-w-7xl mx-auto">
+      <h1 class="font-display text-4xl font-bold mb-2">{t(locale, 'origins.title')}</h1>
+      <p class="text-roast-300 text-lg">{t(locale, 'origins.subtitle')}</p>
+    </div>
+  </div>
+
+  <!-- Interactive D3 World Map -->
+  <div class="bg-roast-100 border-b border-roast-200 py-8 px-4">
+    <div class="max-w-7xl mx-auto">
+      <WorldMap origins={mapOrigins} locale={locale} client:load />
+    </div>
+  </div>
+
+  <!-- Coffee Belt Info -->
+  <div class="bg-cream-50 py-8 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        {[
+          { region: locale === 'ko' ? '🌍 아프리카' : '🌍 Africa', color: 'bg-amber-50 border-amber-200', desc: locale === 'ko' ? '강렬한 산미, 꽃향, 과일향. 커피의 발상지' : 'Intense acidity, floral, fruity. Birthplace of coffee' },
+          { region: locale === 'ko' ? '🌎 아메리카' : '🌎 Americas', color: 'bg-green-50 border-green-200', desc: locale === 'ko' ? '균형 잡힌 바디와 카라멜, 초콜릿 풍미' : 'Balanced body, caramel and chocolate notes' },
+          { region: locale === 'ko' ? '🌏 아시아·태평양' : '🌏 Asia-Pacific', color: 'bg-blue-50 border-blue-200', desc: locale === 'ko' ? '묵직한 바디, 흙내음, 허브 풍미' : 'Heavy body, earthy, herbal character' },
+        ].map(item => (
+          <div class={`p-4 rounded-lg border ${item.color}`}>
+            <h3 class="font-semibold text-roast-800 mb-1">{item.region}</h3>
+            <p class="text-roast-500">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Origins Grid by Continent -->
+  <section class="py-12 px-4">
+    <div class="max-w-7xl mx-auto space-y-12">
+      {Object.entries(byContinent).map(([continent, items]) => (
+        <div>
+          <h2 class="font-display text-2xl font-bold text-roast-900 mb-6 pb-2 border-b border-roast-200">
+            {continent === 'Africa' ? '🌍' : continent === 'Americas' ? '🌎' : '🌏'} {continent}
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            {items.map(origin => (
+              <OriginCard id={origin.id} locale={locale} {...origin.data} />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

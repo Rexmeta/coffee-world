@@ -1,0 +1,44 @@
+name: "Huila"
+name_ko: "우일라"
+country: "Colombia"
+country_ko: "콜롬비아"
+continent: "Americas"
+coordinates: [2.53, -75.52]
+altitude:
+  min: 1500
+  max: 2000
+harvestMonths: [3, 4, 5, 9, 10, 11]
+processingMethods:
+  - washed
+  - honey
+mainVarietals:
+  - "Caturra"
+  - "Castillo"
+  - "Colombia"
+  - "Bourbon"
+flavorProfile:
+  primaryNotes:
+    - "Red Apple"
+    - "Brown Sugar"
+    - "Caramel"
+    - "Milk Chocolate"
+  primaryNotes_ko:
+    - "사과"
+    - "흑설탕"
+    - "카라멜"
+    - "밀크 초콜릿"
+  acidity: 7
+  body: 7
+  sweetness: 8
+supplyChain:
+  certifications:
+    - fair-trade
+    - organic
+    - rainforest-alliance
+  avgFarmGatePriceUSD: 2.80
+  exporters:
+    - "Federación Nacional de Cafeteros (FNC)"
+    - "Almacafé"
+heroImage: "/images/origins/colombia-huila.jpg"
+description: "Colombia's Huila department is the country's most celebrated coffee region, producing some of the world's most balanced and approachable specialty coffees. Flanked by the Cordillera Central and Cordillera Oriental, Huila benefits from a unique microclimate with two harvest seasons per year. The beans exhibit a reliable, crowd-pleasing profile that makes them perfect for both espresso and filter brewing."
+description_ko: "콜롬비아 우일라 주는 세계에서 가장 균형 잡힌 스페셜티 커피를 생산하는 지역입니다. 중앙 산맥과 동부 산맥 사이에 위치한 덕분에 독특한 미기후가 형성되어 연 2회 수확이 가능합니다. 사과와 카라멜의 달콤한 풍미는 에스프레소와 필터 브루잉 모두에 잘 어울리는 올라운더 커피입니다."

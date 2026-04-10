@@ -1,0 +1,17 @@
+name: "Intelligentsia Coffee"
+wave: "3rd"
+foundedYear: 1995
+headquarters: "Chicago, USA"
+globalLocations: 20
+koreaLocations: 0
+sourcing: "Direct Trade (자체 인증 시스템)"
+sourcingTransparency: "very-high"
+certifications:
+  - "Direct Trade (자체 기준)"
+signatureDrink: "Black Cat Espresso, Hand-poured Coffee"
+signatureDrink_ko: "블랙 캣 에스프레소, 핸드 푸어드 커피"
+priceRange: "$$$"
+description: "Intelligentsia pioneered the concept of Direct Trade in specialty coffee, establishing direct relationships with farmers and paying premium prices well above Fair Trade minimums. Their Black Cat espresso blend remains an industry benchmark. They publish full transparency reports on their sourcing relationships, including exact prices paid to farmers — a practice that remains rare in the industry."
+description_ko: "인텔리젠시아는 스페셜티 커피에서 다이렉트 트레이드 개념을 선구한 기업으로, 농부들과 직접 관계를 맺고 공정무역 최저가를 훨씬 상회하는 가격을 지불합니다. 블랙 캣 에스프레소 블렌드는 업계 기준이 되었습니다. 농부에게 지불한 정확한 가격을 포함한 완전한 소싱 투명성 보고서를 발행하는, 업계에서 여전히 드문 관행을 실천합니다."
+website: "https://www.intelligentsia.com"
+heroImage: "/images/chains/intelligentsia.jpg"

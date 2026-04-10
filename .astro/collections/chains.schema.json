@@ -1,0 +1,98 @@
+{
+  "$ref": "#/definitions/chains",
+  "definitions": {
+    "chains": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "wave": {
+          "type": "string",
+          "enum": [
+            "1st",
+            "2nd",
+            "3rd"
+          ]
+        },
+        "foundedYear": {
+          "type": "number"
+        },
+        "headquarters": {
+          "type": "string"
+        },
+        "globalLocations": {
+          "type": "number"
+        },
+        "koreaLocations": {
+          "type": "number"
+        },
+        "sourcing": {
+          "type": "string"
+        },
+        "sourcingTransparency": {
+          "type": "string",
+          "enum": [
+            "very-high",
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "certifications": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "signatureDrink": {
+          "type": "string"
+        },
+        "signatureDrink_ko": {
+          "type": "string"
+        },
+        "priceRange": {
+          "type": "string",
+          "enum": [
+            "$",
+            "$$",
+            "$$$",
+            "$$$$"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "description_ko": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        },
+        "heroImage": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "wave",
+        "foundedYear",
+        "headquarters",
+        "globalLocations",
+        "sourcing",
+        "sourcingTransparency",
+        "signatureDrink",
+        "signatureDrink_ko",
+        "priceRange",
+        "description",
+        "description_ko",
+        "heroImage"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

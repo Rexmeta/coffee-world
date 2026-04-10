@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { getLocaleFromUrl, t, type Locale } from '../../lib/i18n';
+
+export async function getStaticPaths() {
+  const origins = await getCollection('origins');
+  return origins.map(o => ({ params: { slug: o.id }, props: { origin: o } }));
+}
+
+const { origin } = Astro.props;
+const locale: Locale = getLocaleFromUrl(Astro.url);
+const d = origin.data;
+
+const displayName = locale === 'ko' ? d.name_ko : d.name;
+const displayCountry = locale === 'ko' ? d.country_ko : d.country;
+const displayNotes = locale === 'ko' ? d.flavorProfile.primaryNotes_ko : d.flavorProfile.primaryNotes;
+const displayDesc = locale === 'ko' ? d.description_ko : d.description;
+
+const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const monthNames_ko = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+const months = locale === 'ko' ? monthNames_ko : monthNames;
+
+const certLabels: Record<string, string> = locale === 'ko'
+  ? { 'fair-trade':'공정무역','organic':'유기농','rainforest-alliance':'레인포레스트','direct-trade':'다이렉트 트레이드','bird-friendly':'버드 프렌들리' }
+  : { 'fair-trade':'Fair Trade','organic':'Organic','rainforest-alliance':'Rainforest Alliance','direct-trade':'Direct Trade','bird-friendly':'Bird-Friendly' };
+
+const processLabels: Record<string, string> = locale === 'ko'
+  ? { washed:'워시드', natural:'내추럴', honey:'허니', anaerobic:'혐기성', 'wet-hulled':'웻 헐드' }
+  : { washed:'Washed', natural:'Natural', honey:'Honey', anaerobic:'Anaerobic', 'wet-hulled':'Wet-Hulled' };
+---
+
+<BaseLayout
+  title={`${displayName}, ${displayCountry}`}
+  description={d.seoDescription || displayDesc.slice(0, 160)}
+  locale={locale}
+>
+  <!-- Hero -->
+  <div class="relative h-64 md:h-80 bg-roast-800 overflow-hidden">
+    <img src={d.heroImage} alt={displayName} class="w-full h-full object-cover opacity-60" onerror="this.style.display='none'" />
+    <div class="absolute inset-0 flex items-end">
+      <div class="max-w-7xl mx-auto w-full px-6 pb-8">
+        <p class="text-roast-300 text-sm mb-1">{displayCountry} · {d.continent}</p>
+        <h1 class="font-display text-4xl md:text-5xl font-bold text-cream-50">{displayName}</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
+    <!-- Main Content -->
+    <div class="lg:col-span-2 space-y-8">
+      <!-- Description -->
+      <section>
+        <p class="text-roast-700 text-lg leading-relaxed">{displayDesc}</p>
+      </section>
+
+      <!-- Flavor Profile -->
+      <section>
+        <h2 class="font-display text-2xl font-bold text-roast-900 mb-4">{t(locale, 'origins.altitude').split(' ')[0]} & {locale === 'ko' ? '풍미 프로파일' : 'Flavor Profile'}</h2>
+        <div class="bg-roast-50 rounded-xl p-6">
+          <div class="flex flex-wrap gap-2 mb-6">
+            {displayNotes.map(note => (
+              <span class="bg-white border border-roast-200 text-roast-700 px-3 py-1 rounded-full text-sm font-medium">
+                {note}
+              </span>
+            ))}
+          </div>
+          <div class="space-y-3">
+            {[
+              [locale === 'ko' ? '산미' : 'Acidity', d.flavorProfile.acidity],
+              [locale === 'ko' ? '바디' : 'Body', d.flavorProfile.body],
+              [locale === 'ko' ? '단맛' : 'Sweetness', d.flavorProfile.sweetness],
+            ].map(([label, val]) => (
+              <div class="flex items-center gap-3">
+                <span class="text-sm text-roast-500 w-16 shrink-0">{label}</span>
+                <div class="flex-1 bg-roast-200 rounded-full h-2">
+                  <div
+                    class="bg-roast-600 h-2 rounded-full"
+                    style={`width: ${(Number(val) / 10) * 100}%`}
+                  />
+                </div>
+                <span class="text-sm font-medium text-roast-700 w-8 text-right">{val}/10</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Harvest Calendar -->
+      <section>
+        <h2 class="font-display text-2xl font-bold text-roast-900 mb-4">
+          {t(locale, 'origins.harvest')}
+        </h2>
+        <div class="grid grid-cols-12 gap-1">
+          {Array.from({ length: 12 }, (_, i) => i + 1).map(m => (
+            <div
+              class={`text-center py-2 px-1 rounded text-xs font-medium ${
+                d.harvestMonths.includes(m)
+                  ? 'bg-grove-500 text-white'
+                  : 'bg-roast-100 text-roast-400'
+              }`}
+            >
+              {months[m - 1]}
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="space-y-6">
+      <!-- Quick Facts -->
+      <div class="bg-roast-50 rounded-xl p-5">
+        <h3 class="font-semibold text-roast-800 mb-4">{locale === 'ko' ? '기본 정보' : 'Quick Facts'}</h3>
+        <dl class="space-y-3 text-sm">
+          <div>
+            <dt class="text-roast-400">{t(locale, 'origins.altitude')}</dt>
+            <dd class="font-medium text-roast-700">{d.altitude.min.toLocaleString()}–{d.altitude.max.toLocaleString()}m</dd>
+          </div>
+          <div>
+            <dt class="text-roast-400">{t(locale, 'origins.processing')}</dt>
+            <dd class="font-medium text-roast-700">{d.processingMethods.map(p => processLabels[p]).join(', ')}</dd>
+          </div>
+          <div>
+            <dt class="text-roast-400">{t(locale, 'origins.varietals')}</dt>
+            <dd class="font-medium text-roast-700">{d.mainVarietals.join(', ')}</dd>
+          </div>
+          {d.supplyChain.avgFarmGatePriceUSD && (
+            <div>
+              <dt class="text-roast-400">{t(locale, 'origins.avgFarmPrice')}</dt>
+              <dd class="font-medium text-roast-700">${d.supplyChain.avgFarmGatePriceUSD}/lb</dd>
+            </div>
+          )}
+        </dl>
+      </div>
+
+      <!-- Certifications -->
+      {d.supplyChain.certifications.length > 0 && (
+        <div class="bg-grove-50 border border-grove-200 rounded-xl p-5">
+          <h3 class="font-semibold text-grove-800 mb-3">{t(locale, 'origins.certifications')}</h3>
+          <div class="flex flex-wrap gap-2">
+            {d.supplyChain.certifications.map(cert => (
+              <span class="bg-grove-100 text-grove-700 text-xs px-3 py-1 rounded-full border border-grove-200">
+                {certLabels[cert] || cert}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+    </aside>
+  </div>
+</BaseLayout>

@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { getLocaleFromUrl, t, type Locale } from '../../lib/i18n';
+import ChainComparison from '../../components/cafes/ChainComparison.astro';
+import CafeMap from '../../components/cafes/CafeMap';
+
+const locale: Locale = getLocaleFromUrl(Astro.url);
+const chains = await getCollection('chains');
+const cafes = await getCollection('cafes');
+
+const chainData = chains.map(c => ({ id: c.id, ...c.data }));
+
+const cafeMapData = cafes.map(c => ({
+  id: c.id,
+  name: c.data.name,
+  city: c.data.city,
+  city_ko: c.data.city_ko,
+  country: c.data.country,
+  country_ko: c.data.country_ko,
+  coordinates: c.data.coordinates,
+  scores: c.data.scores,
+  description: c.data.description,
+  description_ko: c.data.description_ko,
+  priceRange: c.data.priceRange,
+  type: c.data.type,
+}));
+
+const seoulCafes = cafes.filter(c => c.data.city === 'Seoul' && c.data.type === 'independent');
+const globalCafes = cafes.filter(c => c.data.city !== 'Seoul');
+---
+
+<BaseLayout
+  title={t(locale, 'cafes.title')}
+  description={t(locale, 'cafes.subtitle')}
+  locale={locale}
+>
+  <!-- Header -->
+  <div class="bg-roast-900 text-cream-50 py-12 px-4">
+    <div class="max-w-7xl mx-auto">
+      <h1 class="font-display text-4xl font-bold mb-2">{t(locale, 'cafes.title')}</h1>
+      <p class="text-roast-300 text-lg">{t(locale, 'cafes.subtitle')}</p>
+    </div>
+  </div>
+
+  <!-- Chains Section -->
+  <section id="chains" class="py-12 px-4">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="font-display text-2xl font-bold text-roast-900 mb-2">
+        {t(locale, 'cafes.tabs.chains')}
+      </h2>
+      <p class="text-roast-500 mb-6 text-sm">
+        {locale === 'ko'
+          ? '커피 웨이브 기준으로 주요 체인점을 비교합니다. 소싱 투명성과 국내 매장 수를 함께 확인하세요.'
+          : 'Comparing major coffee chains by wave. Check sourcing transparency and local presence.'}
+      </p>
+      <ChainComparison chains={chainData} locale={locale} />
+    </div>
+  </section>
+
+  <!-- Local Cafes -->
+  <section id="local" class="py-12 px-4 bg-roast-50">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="font-display text-2xl font-bold text-roast-900 mb-6">
+        {t(locale, 'cafes.tabs.local')}
+      </h2>
+
+      <!-- Leaflet Map Island -->
+      <div class="mb-8">
+        <CafeMap cafes={cafeMapData} locale={locale} client:load />
+      </div>
+
+      <!-- Seoul Cafes -->
+      <h3 class="font-semibold text-roast-800 mb-4 text-lg">
+        🇰🇷 {locale === 'ko' ? '서울 추천 카페' : 'Seoul Recommended Cafés'}
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+        {seoulCafes.map(cafe => (
+          <div class="bg-white rounded-xl p-5 shadow-sm border border-roast-100">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <h4 class="font-semibold text-roast-800">{cafe.data.name}</h4>
+                <p class="text-xs text-roast-500 mt-0.5">{cafe.data.address}</p>
+              </div>
+              <div class="text-right shrink-0 ml-3">
+                <div class="text-xl font-bold text-grove-600">{cafe.data.scores.coffeeQuality}</div>
+                <div class="text-xs text-roast-400">/10</div>
+              </div>
+            </div>
+            <p class="text-sm text-roast-600 mb-3 line-clamp-3">
+              {locale === 'ko' ? cafe.data.description_ko : cafe.data.description}
+            </p>
+            <div class="flex flex-wrap gap-1 mb-2">
+              {(locale === 'ko' ? cafe.data.specialties_ko : cafe.data.specialties).slice(0, 2).map(s => (
+                <span class="text-xs bg-roast-50 border border-roast-200 text-roast-600 px-2 py-0.5 rounded-full">{s}</span>
+              ))}
+            </div>
+            <div class="flex items-center justify-between mt-3 text-xs text-roast-400">
+              <span>{cafe.data.priceRange}</span>
+              {cafe.data.openingHours && <span>🕐 {cafe.data.openingHours}</span>}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Global -->
+      {globalCafes.length > 0 && (
+        <>
+          <h3 class="font-semibold text-roast-800 mb-4 text-lg">
+            🌍 {locale === 'ko' ? '해외 추천 카페' : 'International Recommended Cafés'}
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {globalCafes.map(cafe => (
+              <div class="bg-white rounded-xl p-5 shadow-sm border border-roast-100">
+                <div class="flex justify-between items-start mb-3">
+                  <div>
+                    <h4 class="font-semibold text-roast-800">{cafe.data.name}</h4>
+                    <p class="text-xs text-roast-500 mt-0.5">
+                      {locale === 'ko' ? `${cafe.data.city_ko}, ${cafe.data.country_ko}` : `${cafe.data.city}, ${cafe.data.country}`}
+                    </p>
+                  </div>
+                  <div class="text-right shrink-0 ml-3">
+                    <div class="text-xl font-bold text-grove-600">{cafe.data.scores.coffeeQuality}</div>
+                    <div class="text-xs text-roast-400">/10</div>
+                  </div>
+                </div>
+                <p class="text-sm text-roast-600 line-clamp-2">
+                  {locale === 'ko' ? cafe.data.description_ko : cafe.data.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>

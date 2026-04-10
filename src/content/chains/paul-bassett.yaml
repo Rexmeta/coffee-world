@@ -1,0 +1,17 @@
+name: "Paul Bassett"
+wave: "3rd"
+foundedYear: 2009
+headquarters: "Sydney, Australia"
+globalLocations: 40
+koreaLocations: 35
+sourcing: "Single Origin, Direct Relationships"
+sourcingTransparency: "high"
+certifications:
+  - "Direct Trade"
+signatureDrink: "Piccolo Latte, Single Origin Espresso"
+signatureDrink_ko: "피콜로 라떼, 싱글 오리진 에스프레소"
+priceRange: "$$$"
+description: "Founded by World Barista Champion Paul Bassett, this Australian-origin chain is one of Korea's most beloved specialty coffee brands. With 35+ locations in Korea, Paul Bassett has successfully introduced Australasian flat white culture and high-quality espresso technique to Korean consumers. They source single-origin beans seasonally and maintain a strong barista training program."
+description_ko: "세계 바리스타 챔피언 폴 바셋이 창립한 호주 기반 스페셜티 체인으로, 한국에서 가장 사랑받는 스페셜티 커피 브랜드 중 하나입니다. 35개 이상의 국내 매장으로 호주식 플랫화이트 문화와 고품질 에스프레소 기술을 한국 소비자들에게 성공적으로 소개했습니다. 계절별로 싱글 오리진 원두를 소싱하며 바리스타 교육에 투자합니다."
+website: "https://www.paulbassett.com"
+heroImage: "/images/chains/paul-bassett.jpg"

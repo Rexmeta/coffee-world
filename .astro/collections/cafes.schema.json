@@ -1,0 +1,157 @@
+{
+  "$ref": "#/definitions/cafes",
+  "definitions": {
+    "cafes": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "independent",
+            "chain-local",
+            "chain-global"
+          ]
+        },
+        "chainSlug": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "city_ko": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "country_ko": {
+          "type": "string"
+        },
+        "coordinates": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "address": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        },
+        "instagram": {
+          "type": "string"
+        },
+        "specialties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "specialties_ko": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "originSourcing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "priceRange": {
+          "type": "string",
+          "enum": [
+            "$",
+            "$$",
+            "$$$",
+            "$$$$"
+          ]
+        },
+        "scores": {
+          "type": "object",
+          "properties": {
+            "coffeeQuality": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "sourcing": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "atmosphere": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "valueForMoney": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10
+            }
+          },
+          "required": [
+            "coffeeQuality",
+            "sourcing",
+            "atmosphere",
+            "valueForMoney"
+          ],
+          "additionalProperties": false
+        },
+        "heroImage": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "description_ko": {
+          "type": "string"
+        },
+        "openingHours": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "city",
+        "city_ko",
+        "country",
+        "country_ko",
+        "coordinates",
+        "address",
+        "specialties",
+        "specialties_ko",
+        "priceRange",
+        "scores",
+        "heroImage",
+        "description",
+        "description_ko"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

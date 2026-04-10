@@ -1,0 +1,190 @@
+{
+  "$ref": "#/definitions/origins",
+  "definitions": {
+    "origins": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "name_ko": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "country_ko": {
+          "type": "string"
+        },
+        "continent": {
+          "type": "string",
+          "enum": [
+            "Africa",
+            "Americas",
+            "Asia-Pacific"
+          ]
+        },
+        "coordinates": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "altitude": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ],
+          "additionalProperties": false
+        },
+        "harvestMonths": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "processingMethods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "washed",
+              "natural",
+              "honey",
+              "anaerobic",
+              "wet-hulled"
+            ]
+          }
+        },
+        "mainVarietals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "flavorProfile": {
+          "type": "object",
+          "properties": {
+            "primaryNotes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "primaryNotes_ko": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "acidity": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "body": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "sweetness": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 10
+            }
+          },
+          "required": [
+            "primaryNotes",
+            "primaryNotes_ko",
+            "acidity",
+            "body",
+            "sweetness"
+          ],
+          "additionalProperties": false
+        },
+        "supplyChain": {
+          "type": "object",
+          "properties": {
+            "certifications": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "fair-trade",
+                  "organic",
+                  "rainforest-alliance",
+                  "direct-trade",
+                  "bird-friendly"
+                ]
+              }
+            },
+            "avgFarmGatePriceUSD": {
+              "type": "number"
+            },
+            "exporters": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "certifications"
+          ],
+          "additionalProperties": false
+        },
+        "heroImage": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "description_ko": {
+          "type": "string"
+        },
+        "seoDescription": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "name_ko",
+        "country",
+        "country_ko",
+        "continent",
+        "coordinates",
+        "altitude",
+        "harvestMonths",
+        "processingMethods",
+        "mainVarietals",
+        "flavorProfile",
+        "supplyChain",
+        "heroImage",
+        "description",
+        "description_ko"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

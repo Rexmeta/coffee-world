@@ -1,0 +1,44 @@
+name: "Nyungwe"
+name_ko: "니웅궤"
+country: "Rwanda"
+country_ko: "르완다"
+continent: "Africa"
+coordinates: [-2.48, 29.51]
+altitude:
+  min: 1500
+  max: 2000
+harvestMonths: [3, 4, 5, 6, 9, 10]
+processingMethods:
+  - washed
+mainVarietals:
+  - "Red Bourbon"
+  - "Yellow Bourbon"
+flavorProfile:
+  primaryNotes:
+    - "Apricot"
+    - "Peach"
+    - "Chamomile"
+    - "Honey"
+  primaryNotes_ko:
+    - "살구"
+    - "복숭아"
+    - "카모마일"
+    - "꿀"
+  acidity: 8
+  body: 5
+  sweetness: 9
+supplyChain:
+  certifications:
+    - fair-trade
+    - organic
+    - direct-trade
+  avgFarmGatePriceUSD: 2.80
+  exporters:
+    - "NAEB (National Agricultural Export Development Board)"
+    - "Buf Coffee"
+    - "Long Miles Coffee Project"
+    - "Muraho Trading Company"
+heroImage: "/images/origins/rwanda-nyungwe.jpg"
+description: "Rwanda's coffee story is one of the most remarkable transformations in agricultural history. In the aftermath of the 1994 genocide, the Rwandan government identified specialty coffee as a tool for economic rebuilding — and the results have exceeded every expectation. Today, Rwanda's cup of excellence scores rival Ethiopia's, and the Lake Kivu and Nyungwe regions produce some of the most juicy, complex washed Bourbons in the world. What makes Rwandan coffee so special is a combination of factors rarely found together: ancient Red and Yellow Bourbon varietals at 1,500–2,000 meters, nighttime fermentation that takes advantage of the cool mountain air near the Congo border, and an extraordinary washing station network that has brought processing quality up to world-class standards in under two decades. The flavor profile — sparkling apricot, stone fruit, chamomile, honey sweetness — has earned Rwanda the nickname 'The African Burgundy' among specialty importers. Buf Coffee and Long Miles Coffee Project have become internationally recognized names in the traceability movement, offering single-washing-station lots with full farmer documentation."
+description_ko: "르완다 커피는 농업사에서 가장 놀라운 변혁의 이야기 중 하나입니다. 1994년 제노사이드 이후 르완다 정부는 스페셜티 커피를 경제 재건의 도구로 선택했고, 그 결과는 모든 기대를 뛰어넘었습니다. 오늘날 르완다의 컵 오브 엑설런스 점수는 에티오피아와 대등하며, 키부 호수와 니웅궤 지역은 세계 최고 수준의 워시드 부르봉을 생산합니다. 르완다 커피의 탁월함은 쉽게 발견하기 어려운 조건들의 결합에서 비롯됩니다: 해발 1,500~2,000m의 레드/옐로우 부르봉 품종, 콩고 국경 근처의 서늘한 산기슭 기온을 활용한 야간 발효, 20년 만에 세계 수준으로 끌어올린 워싱 스테이션 네트워크. 빛나는 살구, 복숭아, 카모마일, 꿀 같은 단맛의 풍미 덕분에 르완다는 스페셜티 수입업자들 사이에서 '아프리카의 부르고뉴'라는 별명을 얻었습니다."
+seoDescription: "르완다 니웅궤 커피 — 살구, 복숭아, 카모마일 풍미. 아프리카의 부르고뉴로 불리는 워시드 부르봉 스페셜티"

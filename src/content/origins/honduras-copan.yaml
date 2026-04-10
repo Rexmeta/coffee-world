@@ -1,0 +1,43 @@
+name: "Copán"
+name_ko: "코판"
+country: "Honduras"
+country_ko: "온두라스"
+continent: "Americas"
+coordinates: [14.90, -89.15]
+altitude:
+  min: 1200
+  max: 1600
+harvestMonths: [12, 1, 2, 3]
+processingMethods:
+  - washed
+  - honey
+mainVarietals:
+  - "Bourbon"
+  - "Catuaí"
+  - "Lempira"
+  - "Parainema"
+flavorProfile:
+  primaryNotes:
+    - "Peach"
+    - "Honey"
+    - "Almond"
+    - "Mild Citrus"
+  primaryNotes_ko:
+    - "복숭아"
+    - "꿀"
+    - "아몬드"
+    - "은은한 시트러스"
+  acidity: 6
+  body: 7
+  sweetness: 8
+supplyChain:
+  certifications:
+    - fair-trade
+    - rainforest-alliance
+  avgFarmGatePriceUSD: 2.00
+  exporters:
+    - "IHCAFE"
+    - "Exportadora Atlantic"
+heroImage: "/images/origins/honduras-copan.jpg"
+description: "Honduras has quietly become one of the world's top coffee producers, and its Copán region is leading that rise. Once overlooked in favor of its neighbors, Copán's coffees now regularly win competitions with their gentle, fruit-forward character. The warm days and cool nights at altitude, combined with improved post-harvest techniques from IHCAFE, have transformed the region's output from commodity to specialty."
+description_ko: "온두라스는 조용히 세계 최상위 커피 생산국으로 부상했으며, 코판 지역이 그 중심에 있습니다. 한때 이웃 나라들에 가려졌지만, 코판의 커피는 이제 대회에서 수상하며 이름을 알리고 있습니다. 고지대의 따뜻한 낮과 서늘한 밤, 그리고 온두라스 커피연구소(IHCAFE)의 수확 후 관리 기술 향상으로 이 지역 커피는 일반 상업용에서 스페셜티로 도약했습니다."

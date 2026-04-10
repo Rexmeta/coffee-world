@@ -1,0 +1,173 @@
+---
+import { t, getScoreLabel, getScoreClass, type Locale } from '../../lib/i18n';
+
+interface Props {
+  id: string;
+  name: string;
+  name_ko: string;
+  roaster: string;
+  origin: string;
+  roastLevel: string;
+  process: string;
+  compositeScore: number;
+  tastingNotes: string[];
+  tastingNotes_ko: string[];
+  scores: {
+    acidity: number;
+    body: number;
+    sweetness: number;
+    balance: number;
+  };
+  bestFor: string[];
+  drinkingWindow: { freshRoastDays: number; peakDays: [number, number] };
+  recommendedFor: string[];
+  priceTier: string;
+  pricePerCupKRW?: number;
+  heroImage: string;
+  purchaseLinks?: { vendor: string; url: string }[];
+  locale: Locale;
+}
+
+const {
+  id, name, name_ko, roaster, roastLevel, process,
+  compositeScore, tastingNotes, tastingNotes_ko, scores,
+  bestFor, drinkingWindow, priceTier, pricePerCupKRW,
+  heroImage, purchaseLinks, locale,
+} = Astro.props;
+
+const scoreClass  = getScoreClass(compositeScore);
+const scoreLabel  = getScoreLabel(compositeScore, locale);
+const displayName = locale === 'ko' ? name_ko : name;
+const displayNotes = locale === 'ko' ? tastingNotes_ko : tastingNotes;
+
+const priceTierLabel = t(locale, `recommendations.priceTierLabels.${priceTier}`);
+---
+
+<article class="card-hover bg-white rounded-[var(--radius-lg)] overflow-hidden border border-roast-100" style="display: flex; flex-direction: column;">
+
+  <!-- Image -->
+  <div class="relative h-44 bg-roast-200 card-img-zoom">
+    <img
+      src={heroImage}
+      alt={displayName}
+      class="w-full h-full object-cover"
+      onerror="this.style.display='none'"
+      loading="lazy"
+    />
+
+    <!-- Score Badge -->
+    <div class={`absolute top-3 right-3 ${scoreClass} rounded-xl w-14 h-14 flex flex-col items-center justify-center shadow-lg`}>
+      <span class="text-lg font-bold leading-none">{compositeScore}</span>
+      <span class="leading-none opacity-90 mt-0.5" style="font-size: 10px;">{scoreLabel}</span>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="p-5 flex flex-col flex-1">
+
+    <!-- Header -->
+    <div class="mb-4">
+      <h3 class="font-display font-bold text-roast-900 leading-snug" style="font-size: var(--text-h3);">
+        {displayName}
+      </h3>
+      <p class="text-roast-400 mt-1" style="font-size: var(--text-small);">{roaster}</p>
+
+      <div class="flex gap-1.5 mt-2.5 flex-wrap">
+        <span class="chip" style="height: 24px; font-size: 12px; padding: 0 10px;">
+          {t(locale, `recommendations.roastLabels.${roastLevel}`)}
+        </span>
+        <span class="chip" style="height: 24px; font-size: 12px; padding: 0 10px;">
+          {t(locale, `recommendations.processLabels.${process}`)}
+        </span>
+      </div>
+    </div>
+
+    <!-- Tasting Notes -->
+    <div class="mb-4">
+      <p class="text-roast-400 uppercase font-medium mb-2" style="font-size: 11px; letter-spacing: var(--tracking-wide);">
+        {t(locale, 'recommendations.tastingNotes')}
+      </p>
+      <div class="flex flex-wrap gap-1.5">
+        {displayNotes.map(note => (
+          <span class="text-xs bg-grove-100 text-grove-700 px-2.5 py-0.5 rounded-full">{note}</span>
+        ))}
+      </div>
+    </div>
+
+    <!-- Score Bars -->
+    <div class="grid grid-cols-2 gap-x-4 gap-y-2.5 mb-4">
+      {([
+        ['acidity',   scores.acidity],
+        ['body',      scores.body],
+        ['sweetness', scores.sweetness],
+        ['balance',   scores.balance],
+      ] as const).map(([key, val]) => (
+        <div>
+          <div class="flex justify-between mb-1" style="font-size: var(--text-small);">
+            <span class="text-roast-400">{t(locale, `recommendations.${key}`)}</span>
+            <span class="text-roast-700 font-medium">{val}/10</span>
+          </div>
+          <div class="h-1 bg-roast-100 rounded-full overflow-hidden">
+            <div
+              class="h-full bg-roast-400 rounded-full"
+              style={`width: ${(val / 10) * 100}%; transition: width 0.6s var(--ease-out);`}
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Best For -->
+    <div class="mb-3">
+      <p class="text-roast-400 uppercase font-medium mb-1.5" style="font-size: 11px; letter-spacing: var(--tracking-wide);">
+        {t(locale, 'recommendations.bestFor')}
+      </p>
+      <div class="flex flex-wrap gap-1">
+        {bestFor.map(method => (
+          <span class="chip" style="height: 26px; font-size: 12px; padding: 0 10px;">
+            {t(locale, `recommendations.brewLabels.${method}`)}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <!-- Drinking Window -->
+    <p class="text-roast-400 mb-4" style="font-size: var(--text-small);">
+      🗓 {t(locale, 'recommendations.drinkingWindow')}:&nbsp;
+      {t(locale, 'recommendations.daysPostRoast', { min: drinkingWindow.peakDays[0], max: drinkingWindow.peakDays[1] })}
+    </p>
+
+    <!-- Footer -->
+    <div class="flex items-center justify-between pt-3 border-t border-roast-100 mt-auto">
+      <div>
+        <span class="font-semibold text-roast-700" style="font-size: var(--text-small);">{priceTierLabel}</span>
+        {pricePerCupKRW && (
+          <span class="text-roast-400 ml-1" style="font-size: var(--text-small);">
+            ~{pricePerCupKRW.toLocaleString()}원/잔
+          </span>
+        )}
+      </div>
+
+      <div class="flex gap-2 items-center">
+        <a
+          href={`/recommendations/${id}/`}
+          class="text-roast-400 hover:text-roast-700 transition-colors"
+          style="font-size: var(--text-small);"
+        >
+          {locale === 'ko' ? '자세히 보기' : 'Details'}
+        </a>
+        {purchaseLinks && purchaseLinks[0] && (
+          <a
+            href={purchaseLinks[0].url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+            style="padding: 7px 14px; font-size: 13px; border-radius: var(--radius-md);"
+          >
+            {t(locale, 'recommendations.buy')} →
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</article>

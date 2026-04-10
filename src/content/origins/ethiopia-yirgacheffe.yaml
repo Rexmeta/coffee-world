@@ -1,0 +1,43 @@
+name: "Yirgacheffe"
+name_ko: "예르가체프"
+country: "Ethiopia"
+country_ko: "에티오피아"
+continent: "Africa"
+coordinates: [6.15, 38.20]
+altitude:
+  min: 1700
+  max: 2200
+harvestMonths: [10, 11, 12, 1]
+processingMethods:
+  - washed
+  - natural
+mainVarietals:
+  - "Heirloom"
+  - "74110"
+  - "74158"
+flavorProfile:
+  primaryNotes:
+    - "Blueberry"
+    - "Jasmine"
+    - "Dark Chocolate"
+    - "Bergamot"
+  primaryNotes_ko:
+    - "블루베리"
+    - "자스민"
+    - "다크 초콜릿"
+    - "베르가못"
+  acidity: 9
+  body: 5
+  sweetness: 8
+supplyChain:
+  certifications:
+    - fair-trade
+    - organic
+  avgFarmGatePriceUSD: 3.20
+  exporters:
+    - "Ethiopia Commodity Exchange (ECX)"
+    - "Yirgacheffe Coffee Farmers Cooperative Union"
+heroImage: "/images/origins/ethiopia-yirgacheffe.jpg"
+description: "Yirgacheffe is widely regarded as the birthplace of coffee. Located in the Gedeo Zone of the Southern Nations region, its high-altitude farms produce beans with an extraordinarily complex floral and fruit character that no other origin can replicate. The ancient heirloom varieties grown here have never been selectively bred, preserving a genetic diversity that makes every cup a journey."
+description_ko: "예르가체프는 커피의 발상지로 여겨지는 곳입니다. 에티오피아 남부 게데오 지구에 위치한 이 고원 지대는 세계 어느 산지도 따라올 수 없는 복잡한 꽃향과 과일향을 지닌 커피를 생산합니다. 수천 년간 교배 없이 보존된 야생 품종(에어룸)의 유전적 다양성이 매 잔마다 독특한 풍미를 선사합니다."
+seoDescription: "에티오피아 예르가체프 커피 — 블루베리, 자스민, 다크 초콜릿 풍미의 세계 최고 싱글 오리진 커피"

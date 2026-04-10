@@ -1,0 +1,85 @@
+---
+import { t, type Locale } from '../../lib/i18n';
+
+interface Chain {
+  id: string;
+  name: string;
+  wave: string;
+  globalLocations: number;
+  koreaLocations?: number;
+  sourcingTransparency: string;
+  certifications?: string[];
+  signatureDrink: string;
+  signatureDrink_ko: string;
+  priceRange: string;
+  description: string;
+  description_ko: string;
+}
+
+interface Props {
+  chains: Chain[];
+  locale: Locale;
+}
+
+const { chains, locale } = Astro.props;
+
+const waveColor: Record<string, string> = {
+  '1st': 'bg-gray-100 text-gray-600',
+  '2nd': 'bg-amber-100 text-amber-700',
+  '3rd': 'bg-grove-100 text-grove-700',
+};
+
+const transparencyColor: Record<string, string> = {
+  'very-high': 'text-green-600',
+  'high': 'text-blue-600',
+  'medium': 'text-amber-600',
+  'low': 'text-red-500',
+};
+---
+
+<div class="overflow-x-auto">
+  <table class="w-full text-sm border-collapse">
+    <thead>
+      <tr class="bg-roast-900 text-cream-50">
+        <th class="px-4 py-3 text-left font-semibold">{locale === 'ko' ? '브랜드' : 'Brand'}</th>
+        <th class="px-4 py-3 text-center">{locale === 'ko' ? '세대' : 'Wave'}</th>
+        <th class="px-4 py-3 text-center">{t(locale, 'cafes.locations')}</th>
+        {locale === 'ko' && <th class="px-4 py-3 text-center">{t(locale, 'cafes.koreaLocations')}</th>}
+        <th class="px-4 py-3 text-center">{t(locale, 'cafes.sourcing')}</th>
+        <th class="px-4 py-3 text-left">{t(locale, 'cafes.signatureDrink')}</th>
+        <th class="px-4 py-3 text-center">{locale === 'ko' ? '가격대' : 'Price'}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {chains.map((chain, i) => (
+        <tr class={`border-b border-roast-100 ${i % 2 === 0 ? 'bg-white' : 'bg-roast-50'} hover:bg-roast-100 transition-colors`}>
+          <td class="px-4 py-3">
+            <a href={`/cafes/chains/${chain.id}/`} class="font-semibold text-roast-800 hover:text-roast-500 transition-colors">
+              {chain.name}
+            </a>
+          </td>
+          <td class="px-4 py-3 text-center">
+            <span class={`text-xs px-2 py-0.5 rounded-full ${waveColor[chain.wave] || 'bg-gray-100 text-gray-600'}`}>
+              {t(locale, `cafes.waveLabels.${chain.wave}`)}
+            </span>
+          </td>
+          <td class="px-4 py-3 text-center text-roast-600">{chain.globalLocations.toLocaleString()}</td>
+          {locale === 'ko' && (
+            <td class="px-4 py-3 text-center text-roast-600">
+              {chain.koreaLocations ? chain.koreaLocations.toLocaleString() : '—'}
+            </td>
+          )}
+          <td class="px-4 py-3 text-center">
+            <span class={`font-medium ${transparencyColor[chain.sourcingTransparency] || 'text-gray-500'}`}>
+              {t(locale, `cafes.transparency.${chain.sourcingTransparency}`)}
+            </span>
+          </td>
+          <td class="px-4 py-3 text-roast-600 max-w-[200px]">
+            {locale === 'ko' ? chain.signatureDrink_ko : chain.signatureDrink}
+          </td>
+          <td class="px-4 py-3 text-center font-mono text-roast-600">{chain.priceRange}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

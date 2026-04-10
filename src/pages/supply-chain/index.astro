@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getLocaleFromUrl, t, type Locale } from '../../lib/i18n';
+
+const locale: Locale = getLocaleFromUrl(Astro.url);
+
+const stages = locale === 'ko'
+  ? [
+    { icon: '🌱', label: '재배·농장', price: '$0.50-3.00/lb', desc: '커피 농부가 받는 가격. 공정무역 최저가는 $1.80/lb입니다.', actors: '소농 / 농장주', color: 'bg-green-100 border-green-300' },
+    { icon: '⚙️', label: '1차 가공', price: '$0.30-0.80/lb', desc: '체리 → 파치먼트 가공. 워시드, 내추럴, 허니 방식에 따라 비용 다름.', actors: '가공소 (Mill)', color: 'bg-yellow-100 border-yellow-300' },
+    { icon: '🚢', label: '수출·수입', price: '$0.20-0.50/lb', desc: '생두(Green Bean) 국제 운송. 항구 수수료, 보험, 관세 포함.', actors: '수출업자 / 브로커', color: 'bg-blue-100 border-blue-300' },
+    { icon: '🏭', label: '스페셜티 임포터', price: '$0.30-1.00/lb', desc: '전문 수입업자는 품질 검수, 보관, 마케팅 비용을 추가합니다.', actors: '수입업자 (Importer)', color: 'bg-purple-100 border-purple-300' },
+    { icon: '🔥', label: '로스팅', price: '$1.00-4.00/lb', desc: '로스팅, 품질 관리, 포장, 브랜딩 비용. 스페셜티 마진의 핵심.', actors: '로스터리', color: 'bg-orange-100 border-orange-300' },
+    { icon: '☕', label: '카페·소매', price: '$3.00-8.00/cup', desc: '임대료, 인건비, 장비 감가상각. 한 잔 판매가의 대부분.', actors: '카페 / 소매점', color: 'bg-roast-100 border-roast-300' },
+  ]
+  : [
+    { icon: '🌱', label: 'Farm', price: '$0.50-3.00/lb', desc: 'What the farmer receives. Fair Trade minimum is $1.80/lb.', actors: 'Smallholder / Farm Owner', color: 'bg-green-100 border-green-300' },
+    { icon: '⚙️', label: 'Processing', price: '$0.30-0.80/lb', desc: 'Cherry to parchment. Cost varies by method (washed/natural/honey).', actors: 'Mill / Processing Station', color: 'bg-yellow-100 border-yellow-300' },
+    { icon: '🚢', label: 'Export & Import', price: '$0.20-0.50/lb', desc: 'Green bean international shipping. Port fees, insurance, customs.', actors: 'Exporter / Broker', color: 'bg-blue-100 border-blue-300' },
+    { icon: '🏭', label: 'Specialty Importer', price: '$0.30-1.00/lb', desc: 'Quality inspection, storage, marketing and distribution costs.', actors: 'Specialty Importer', color: 'bg-purple-100 border-purple-300' },
+    { icon: '🔥', label: 'Roastery', price: '$1.00-4.00/lb', desc: 'Roasting, QC, packaging, branding. Core of specialty margins.', actors: 'Coffee Roaster', color: 'bg-orange-100 border-orange-300' },
+    { icon: '☕', label: 'Café / Retail', price: '$3.00-8.00/cup', desc: 'Rent, labor, equipment depreciation. Most of the cup price.', actors: 'Café / Retailer', color: 'bg-roast-100 border-roast-300' },
+  ];
+---
+
+<BaseLayout
+  title={t(locale, 'supplyChain.title')}
+  description={t(locale, 'supplyChain.subtitle')}
+  locale={locale}
+>
+  <!-- Header -->
+  <div class="bg-roast-900 text-cream-50 py-12 px-4">
+    <div class="max-w-7xl mx-auto">
+      <h1 class="font-display text-4xl font-bold mb-2">{t(locale, 'supplyChain.title')}</h1>
+      <p class="text-roast-300 text-lg">{t(locale, 'supplyChain.subtitle')}</p>
+    </div>
+  </div>
+
+  <!-- Flow Diagram (Static) -->
+  <section class="py-12 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="space-y-4">
+        {stages.map((stage, i) => (
+          <div class={`flex gap-4 items-start p-5 rounded-xl border-2 ${stage.color}`}>
+            <!-- Step Number -->
+            <div class="flex flex-col items-center shrink-0">
+              <div class="w-10 h-10 rounded-full bg-white border-2 border-roast-300 flex items-center justify-center text-lg font-bold text-roast-700">
+                {i + 1}
+              </div>
+              {i < stages.length - 1 && (
+                <div class="w-0.5 h-6 bg-roast-200 mt-1" />
+              )}
+            </div>
+            <!-- Content -->
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-1">
+                <span class="text-2xl">{stage.icon}</span>
+                <h3 class="font-bold text-roast-800 text-lg">{stage.label}</h3>
+                <span class="ml-auto text-sm font-mono font-semibold text-roast-600 bg-white px-3 py-0.5 rounded-full border">
+                  {stage.price}
+                </span>
+              </div>
+              <p class="text-roast-600 text-sm mb-1">{stage.desc}</p>
+              <p class="text-roast-400 text-xs">{locale === 'ko' ? '주요 행위자: ' : 'Actors: '}{stage.actors}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Price Summary -->
+      <div class="mt-10 bg-roast-900 text-cream-50 rounded-xl p-6">
+        <h2 class="font-display text-2xl font-bold mb-4">
+          {locale === 'ko' ? '가격 분배의 현실' : 'The Price Distribution Reality'}
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {[
+            { label: locale === 'ko' ? '농부 몫' : 'Farmer Share', value: '7-10%', sub: locale === 'ko' ? '7,000원짜리 라떼에서 약 500-700원' : 'Of a $5 latte, about $0.35-0.50', color: 'bg-red-900' },
+            { label: locale === 'ko' ? '공정무역 시' : 'Fair Trade Premium', value: '+$0.20/lb', sub: locale === 'ko' ? '지역사회 발전 프리미엄 추가 지급' : 'Additional community development premium', color: 'bg-amber-900' },
+            { label: locale === 'ko' ? '다이렉트 트레이드' : 'Direct Trade', value: '25-50%+', sub: locale === 'ko' ? '농부 몫이 2-5배 높아질 수 있음' : 'Farmer share can be 2-5x higher', color: 'bg-grove-900' },
+          ].map(item => (
+            <div class={`${item.color} rounded-lg p-4`}>
+              <p class="text-roast-300 text-xs uppercase tracking-wide">{item.label}</p>
+              <p class="text-3xl font-bold text-cream-50 my-1">{item.value}</p>
+              <p class="text-roast-300 text-xs">{item.sub}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

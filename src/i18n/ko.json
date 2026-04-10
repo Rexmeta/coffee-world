@@ -1,0 +1,163 @@
+{
+  "site": {
+    "title": "커피 월드",
+    "tagline": "커피를 와인처럼 — 원산지부터 한 잔까지"
+  },
+  "nav": {
+    "home": "홈",
+    "origins": "원산지",
+    "supplyChain": "공급망",
+    "ethics": "공정무역",
+    "recommendations": "추천",
+    "cafes": "카페 파인더",
+    "encyclopedia": "백과사전",
+    "articles": "아티클",
+    "insights": "AI 인사이트"
+  },
+  "home": {
+    "hero": {
+      "headline": "커피를 와인처럼 이해하세요",
+      "sub": "원산지 · 공급망 · 공정무역 · 전문가 추천까지, 소비자를 위한 객관적인 커피 정보"
+    },
+    "featuredOrigins": "주목할 원산지",
+    "topPicks": "이번 주 추천",
+    "latestArticles": "최신 아티클"
+  },
+  "origins": {
+    "title": "원산지 지도",
+    "subtitle": "세계 커피 벨트의 산지와 풍미 특성을 탐색하세요",
+    "altitude": "재배 고도",
+    "harvest": "수확 시기",
+    "processing": "가공 방식",
+    "varietals": "주요 품종",
+    "certifications": "인증",
+    "avgFarmPrice": "농장 출하가 (USD/파운드)"
+  },
+  "supplyChain": {
+    "title": "커피 공급망",
+    "subtitle": "농장에서 컵까지의 여정과 가격 흐름",
+    "stages": {
+      "farm": "농장",
+      "processing": "가공",
+      "export": "수출",
+      "import": "수입",
+      "roastery": "로스터리",
+      "retail": "소매",
+      "consumer": "소비자"
+    }
+  },
+  "ethics": {
+    "title": "공정무역 & 지속가능성",
+    "subtitle": "좋은 커피는 좋은 생산 환경에서 나옵니다",
+    "certifications": {
+      "fair-trade": "공정무역 인증",
+      "organic": "유기농 인증",
+      "rainforest-alliance": "레인포레스트 얼라이언스",
+      "direct-trade": "다이렉트 트레이드",
+      "bird-friendly": "버드 프렌들리"
+    }
+  },
+  "recommendations": {
+    "title": "커피 추천",
+    "subtitle": "SCA 기준으로 평가한 객관적인 커피 리뷰",
+    "score": "종합 점수",
+    "tastingNotes": "테이스팅 노트",
+    "acidity": "산미",
+    "body": "바디",
+    "sweetness": "단맛",
+    "balance": "밸런스",
+    "roastLevel": "로스트",
+    "process": "가공법",
+    "bestFor": "추천 추출",
+    "drinkingWindow": "음용 시기",
+    "recommendedFor": "이런 분께",
+    "priceTier": "가격대",
+    "buy": "구매하기",
+    "scoreLabels": {
+      "exceptional": "최상급",
+      "excellent": "우수",
+      "verygood": "양호",
+      "standard": "일반"
+    },
+    "roastLabels": {
+      "light": "라이트",
+      "light-medium": "라이트-미디엄",
+      "medium": "미디엄",
+      "medium-dark": "미디엄-다크",
+      "dark": "다크"
+    },
+    "processLabels": {
+      "washed": "워시드",
+      "natural": "내추럴",
+      "honey": "허니",
+      "anaerobic": "혐기성 발효",
+      "wet-hulled": "웻 헐드"
+    },
+    "priceTierLabels": {
+      "everyday": "일상용 ($)",
+      "premium": "프리미엄 ($$)",
+      "specialty": "스페셜티 ($$$)",
+      "rare": "희귀 ($$$$)"
+    },
+    "brewLabels": {
+      "espresso": "에스프레소",
+      "pour-over": "푸어오버",
+      "cold-brew": "콜드브루",
+      "french-press": "프렌치프레스",
+      "aeropress": "에어로프레스",
+      "moka-pot": "모카포트"
+    },
+    "forLabels": {
+      "beginners": "커피 입문자",
+      "milk-drinks": "밀크 드링크 선호",
+      "black-coffee": "블랙 커피",
+      "espresso-lovers": "에스프레소 마니아",
+      "fruit-forward": "과일향 선호",
+      "chocolate-lovers": "초콜릿향 선호"
+    },
+    "daysPostRoast": "로스팅 후 {{min}}-{{max}}일",
+    "peakDays": "최적: {{from}}-{{to}}일"
+  },
+  "cafes": {
+    "title": "카페 파인더",
+    "subtitle": "전 세계 체인점과 개성 있는 로컬 카페를 탐색하세요",
+    "tabs": {
+      "chains": "글로벌 체인",
+      "local": "로컬 카페"
+    },
+    "coffeeQuality": "커피 품질",
+    "sourcing": "소싱 투명성",
+    "atmosphere": "분위기",
+    "valueForMoney": "가성비",
+    "waveLabels": {
+      "1st": "1세대",
+      "2nd": "2세대",
+      "3rd": "3세대 (스페셜티)"
+    },
+    "locations": "매장 수",
+    "koreaLocations": "국내 매장",
+    "signatureDrink": "시그니처",
+    "transparency": {
+      "very-high": "매우 높음",
+      "high": "높음",
+      "medium": "보통",
+      "low": "낮음"
+    }
+  },
+  "encyclopedia": {
+    "title": "커피 백과사전",
+    "subtitle": "가공법, 품종, 로스팅, 추출까지 — 커피의 모든 것",
+    "categories": {
+      "processing": "가공법",
+      "varietal": "품종",
+      "roast": "로스팅",
+      "brewing": "추출",
+      "certification": "인증",
+      "general": "일반"
+    }
+  },
+  "footer": {
+    "about": "커피 월드는 소비자가 더 나은 커피를 선택할 수 있도록 객관적인 정보를 제공합니다.",
+    "copyright": "© 2026 커피 월드. 모든 점수는 SCA 기준을 따릅니다."
+  }
+}

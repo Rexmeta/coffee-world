@@ -1,0 +1,37 @@
+name: "Fritz Coffee Company"
+type: "independent"
+city: "Seoul"
+city_ko: "서울"
+country: "South Korea"
+country_ko: "한국"
+coordinates: [37.5175, 126.9185]
+address: "서울 마포구 독막로7길 11"
+website: "https://fritz.coffee"
+instagram: "@fritzcoffeecompany"
+specialties:
+  - "Single Origin Pour-Over"
+  - "Seasonal Espresso"
+  - "Natural Process Coffees"
+specialties_ko:
+  - "싱글 오리진 푸어오버"
+  - "시즌 에스프레소"
+  - "내추럴 프로세스 커피"
+originSourcing:
+  - "ethiopia-yirgacheffe"
+  - "colombia-huila"
+  - "kenya-nyeri"
+priceRange: "$$$"
+scores:
+  coffeeQuality: 9.5
+  sourcing: 9.0
+  atmosphere: 8.5
+  valueForMoney: 7.5
+heroImage: "/images/cafes/fritz.jpg"
+description: "One of Seoul's most respected specialty coffee roasters, Fritz Coffee is located in the Hapjeong neighborhood and is famous for their direct-sourced single-origin coffees and seasonal rotating menu. Their in-house bakery, Fritz Bakery, produces exceptional pastries that complement the coffee perfectly."
+description_ko: "서울 합정의 가장 존경받는 스페셜티 커피 로스터리 중 하나입니다. 직접 소싱한 싱글 오리진 커피와 계절별 변화하는 메뉴로 유명합니다. 프릳츠 베이커리에서 만드는 빵과 페이스트리가 커피와 완벽한 조화를 이룹니다."
+openingHours: "월-금 09:00-22:00 / 주말 10:00-22:00"
+tags:
+  - "로스터리"
+  - "스페셜티"
+  - "합정"
+  - "베이커리"

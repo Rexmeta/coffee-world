@@ -1,0 +1,114 @@
+---
+import { t, type Locale } from '../../lib/i18n';
+
+interface Props {
+  id: string;
+  name: string;
+  name_ko: string;
+  country: string;
+  country_ko: string;
+  continent: string;
+  altitude: { min: number; max: number };
+  flavorProfile: {
+    primaryNotes: string[];
+    primaryNotes_ko: string[];
+    acidity: number;
+    body: number;
+    sweetness: number;
+  };
+  supplyChain: {
+    certifications: string[];
+  };
+  heroImage: string;
+  locale: Locale;
+}
+
+const {
+  id, name, name_ko, country, country_ko, continent,
+  altitude, flavorProfile, supplyChain, heroImage, locale,
+} = Astro.props;
+
+const displayName    = locale === 'ko' ? name_ko    : name;
+const displayCountry = locale === 'ko' ? country_ko : country;
+const displayNotes   = locale === 'ko' ? flavorProfile.primaryNotes_ko : flavorProfile.primaryNotes;
+
+const certIcons: Record<string, string> = {
+  'fair-trade':         '🤝',
+  'organic':            '🌿',
+  'rainforest-alliance':'🐸',
+  'direct-trade':       '🌱',
+  'bird-friendly':      '🐦',
+};
+
+const continentColor: Record<string, string> = {
+  'Africa':       'bg-amber-100 text-amber-700',
+  'Americas':     'bg-green-100 text-green-700',
+  'Asia-Pacific': 'bg-sky-100 text-sky-700',
+};
+---
+
+<a
+  href={`/origins/${id}/`}
+  class="card-hover block bg-white rounded-[var(--radius-lg)] overflow-hidden border border-roast-100"
+  style="text-decoration: none;"
+>
+  <!-- Image -->
+  <div class="relative h-44 bg-roast-200 card-img-zoom">
+    <img
+      src={heroImage}
+      alt={displayName}
+      class="w-full h-full object-cover"
+      onerror="this.style.display='none'"
+      loading="lazy"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+
+    <div class="absolute bottom-3 left-4 text-white">
+      <h3 class="font-display text-xl font-bold leading-tight">{displayName}</h3>
+      <p class="text-sm opacity-85 mt-0.5">{displayCountry}</p>
+    </div>
+
+    <div class={`absolute top-3 right-3 text-xs px-2.5 py-1 rounded-full font-medium ${continentColor[continent] || 'bg-gray-100 text-gray-700'}`}>
+      {continent}
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="p-5">
+
+    <!-- Altitude -->
+    <p class="text-roast-400 mb-4" style="font-size: var(--text-small);">
+      ⛰ {t(locale, 'origins.altitude')}: {altitude.min.toLocaleString()}–{altitude.max.toLocaleString()}m
+    </p>
+
+    <!-- Flavor Notes -->
+    <div class="flex flex-wrap gap-1.5 mb-4">
+      {displayNotes.slice(0, 3).map(note => (
+        <span class="chip" style="height: 26px; font-size: 12px; padding: 0 10px;">{note}</span>
+      ))}
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="grid grid-cols-3 gap-2 mb-4">
+      {([
+        [locale === 'ko' ? '산미' : 'Acid', flavorProfile.acidity],
+        [locale === 'ko' ? '바디' : 'Body', flavorProfile.body],
+        [locale === 'ko' ? '단맛' : 'Sweet', flavorProfile.sweetness],
+      ] as [string, number][]).map(([label, val]) => (
+        <div class="bg-roast-50 rounded-lg p-2 text-center">
+          <div class="font-bold text-roast-700" style="font-size: var(--text-h3);">{val}</div>
+          <div class="text-roast-400 mt-0.5" style="font-size: 11px;">{label}</div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Certifications -->
+    {supplyChain.certifications.length > 0 && (
+      <div class="flex gap-1.5 flex-wrap pt-3 border-t border-roast-100">
+        {supplyChain.certifications.map(cert => (
+          <span class="text-base" title={cert}>{certIcons[cert] || '✓'}</span>
+        ))}
+      </div>
+    )}
+  </div>
+</a>

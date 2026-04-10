@@ -1,0 +1,240 @@
+{
+  "$ref": "#/definitions/coffees",
+  "definitions": {
+    "coffees": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "name_ko": {
+          "type": "string"
+        },
+        "roaster": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "roastLevel": {
+          "type": "string",
+          "enum": [
+            "light",
+            "light-medium",
+            "medium",
+            "medium-dark",
+            "dark"
+          ]
+        },
+        "process": {
+          "type": "string",
+          "enum": [
+            "washed",
+            "natural",
+            "honey",
+            "anaerobic",
+            "wet-hulled"
+          ]
+        },
+        "varietal": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "harvestYear": {
+          "type": "number"
+        },
+        "scores": {
+          "type": "object",
+          "properties": {
+            "fragrance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "flavor": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "aftertaste": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "acidity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "body": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "balance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "sweetness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "overall": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            }
+          },
+          "required": [
+            "fragrance",
+            "flavor",
+            "aftertaste",
+            "acidity",
+            "body",
+            "balance",
+            "sweetness",
+            "overall"
+          ],
+          "additionalProperties": false
+        },
+        "compositeScore": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "tastingNotes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tastingNotes_ko": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bestFor": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "espresso",
+              "pour-over",
+              "cold-brew",
+              "french-press",
+              "aeropress",
+              "moka-pot"
+            ]
+          }
+        },
+        "drinkingWindow": {
+          "type": "object",
+          "properties": {
+            "freshRoastDays": {
+              "type": "number"
+            },
+            "peakDays": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          },
+          "required": [
+            "freshRoastDays",
+            "peakDays"
+          ],
+          "additionalProperties": false
+        },
+        "recommendedFor": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "beginners",
+              "milk-drinks",
+              "black-coffee",
+              "espresso-lovers",
+              "fruit-forward",
+              "chocolate-lovers"
+            ]
+          }
+        },
+        "priceTier": {
+          "type": "string",
+          "enum": [
+            "everyday",
+            "premium",
+            "specialty",
+            "rare"
+          ]
+        },
+        "pricePerCupKRW": {
+          "type": "number"
+        },
+        "reviewDate": {
+          "type": "string"
+        },
+        "heroImage": {
+          "type": "string"
+        },
+        "purchaseLinks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "vendor": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "vendor",
+              "url"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "name_ko",
+        "roaster",
+        "origin",
+        "roastLevel",
+        "process",
+        "varietal",
+        "harvestYear",
+        "scores",
+        "compositeScore",
+        "tastingNotes",
+        "tastingNotes_ko",
+        "bestFor",
+        "drinkingWindow",
+        "recommendedFor",
+        "priceTier",
+        "reviewDate",
+        "heroImage"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

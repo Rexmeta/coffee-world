@@ -1,0 +1,44 @@
+name: "Cerrado Mineiro"
+name_ko: "세라도 미네이로"
+country: "Brazil"
+country_ko: "브라질"
+continent: "Americas"
+coordinates: [-19.0, -47.0]
+altitude:
+  min: 800
+  max: 1300
+harvestMonths: [6, 7, 8, 9]
+processingMethods:
+  - natural
+  - honey
+  - washed
+mainVarietals:
+  - "Bourbon"
+  - "Mundo Novo"
+  - "Catuaí"
+  - "Icatu"
+flavorProfile:
+  primaryNotes:
+    - "Hazelnut"
+    - "Milk Chocolate"
+    - "Brown Sugar"
+    - "Low Acidity"
+  primaryNotes_ko:
+    - "헤이즐넛"
+    - "밀크 초콜릿"
+    - "흑설탕"
+    - "낮은 산미"
+  acidity: 4
+  body: 8
+  sweetness: 9
+supplyChain:
+  certifications:
+    - rainforest-alliance
+    - organic
+  avgFarmGatePriceUSD: 1.90
+  exporters:
+    - "CECAFÉ"
+    - "Conselho dos Exportadores de Café do Brasil"
+heroImage: "/images/origins/brazil-cerrado.jpg"
+description: "Brazil's Cerrado Mineiro region was the world's first coffee-producing region to receive a Geographical Indication. Its vast, flat savanna landscape enables large-scale mechanized harvesting, making Brazil the world's largest coffee producer. The natural process is dominant here, producing chocolatey, nutty, full-bodied coffees with low acidity — perfect for espresso blends and milk-based drinks."
+description_ko: "브라질 세라도 미네이로는 세계 최초로 커피 원산지 보호 인증을 받은 지역입니다. 드넓은 사바나 지형 덕분에 대규모 기계 수확이 가능하여 브라질을 세계 최대 커피 생산국으로 만들었습니다. 내추럴 가공이 주를 이루며, 낮은 산미와 풍부한 바디감, 초콜릿과 헤이즐넛 풍미로 에스프레소 블렌딩과 밀크 드링크에 최적입니다."

@@ -1,0 +1,32 @@
+name: "Bear Pond Espresso"
+type: "independent"
+city: "Tokyo"
+city_ko: "도쿄"
+country: "Japan"
+country_ko: "일본"
+coordinates: [35.6490, 139.6997]
+address: "2-36-12 Kitazawa, Setagaya, Tokyo"
+instagram: "@bearpondespresso"
+specialties:
+  - "Angel Stain Espresso (signature)"
+  - "Organic & Fairtrade Beans"
+  - "Third Wave Pioneer in Japan"
+specialties_ko:
+  - "엔젤 스테인 에스프레소 (시그니처)"
+  - "유기농 & 공정무역 원두"
+  - "일본 3세대 커피 선구자"
+priceRange: "$$"
+scores:
+  coffeeQuality: 9.4
+  sourcing: 8.5
+  atmosphere: 9.0
+  valueForMoney: 8.0
+heroImage: "/images/cafes/bear-pond.jpg"
+description: "One of Tokyo's most legendary specialty coffee shops, Bear Pond Espresso in Shimokitazawa is famous for its nearly ceremonial approach to making espresso. The founder Katsuyuki Tanaka worked at Stumptown Coffee in Portland before bringing his knowledge and passion to Tokyo. Their 'Angel Stain' — a mark left by perfect crema on the cup — has become a symbol of espresso quality."
+description_ko: "시모키타자와에 위치한 도쿄의 전설적인 스페셜티 커피 숍입니다. 포틀랜드 스텀프타운 출신 다나카 카츠유키가 창립하여 의식적인 에스프레소 제조 방식으로 유명합니다. 완벽한 크레마가 남기는 흔적 '엔젤 스테인'은 에스프레소 품질의 상징이 되었습니다."
+openingHours: "수-월 11:00-19:00 (화 휴무, 재고 소진 시 조기 마감)"
+tags:
+  - "전설적"
+  - "에스프레소"
+  - "시모키타자와"
+  - "도쿄"

@@ -1,0 +1,49 @@
+name: "Coorg"
+name_ko: "쿠르그"
+country: "India"
+country_ko: "인도"
+continent: "Asia-Pacific"
+coordinates: [12.42, 75.74]
+altitude:
+  min: 900
+  max: 1800
+harvestMonths: [11, 12, 1, 2]
+processingMethods:
+  - washed
+  - natural
+mainVarietals:
+  - "S.795"
+  - "Cauvery"
+  - "Selection-9 (S9)"
+  - "Kent"
+  - "Chandragiri"
+flavorProfile:
+  primaryNotes:
+    - "Dark Chocolate"
+    - "Cardamom"
+    - "Teak Wood"
+    - "Molasses"
+  primaryNotes_ko:
+    - "다크 초콜릿"
+    - "카다멈"
+    - "티크 나무"
+    - "당밀"
+  acidity: 4
+  body: 8
+  sweetness: 6
+supplyChain:
+  certifications:
+    - organic
+    - rainforest-alliance
+    - fair-trade
+    - bird-friendly
+  avgFarmGatePriceUSD: 2.30
+  exporters:
+    - "Coffee Board of India"
+    - "TATA Coffee"
+    - "Amalgamated Bean Coffee Trading (ABC)"
+    - "Cothas Coffee"
+heroImage: "/images/origins/india-coorg.jpg"
+description: "India's coffee story is one of the world's oldest and most underappreciated. Coorg — also known as Kodagu — is the crown jewel of the Karnataka coffee belt, a misty highland district that grows coffee under the shade of silver oak, orange trees, and cardamom plants, creating an agroforestry system so biodiverse it has been designated a UNESCO Biosphere Reserve candidate. The signature S.795 variety, a cross between Liberica and Ethiopian Arabica, produces a coffee unlike anything else: heavy-bodied, low-acid, with distinctive notes of dark chocolate, cardamom, and teak that reflect the spice-growing ecosystem. India also produces the legendary Monsooned Malabar — beans exposed to monsoon sea winds for 12–16 weeks, which strips acidity and transforms the cup into something almost syrupy and aged. While Indian coffee has long been blended away into Italian espresso (it forms the backbone of many Lavazza blends), a new generation of micro-roasters and estate producers is finally giving it the single-origin recognition it deserves."
+description_ko: "인도 커피의 역사는 세계에서 가장 오래되고 가장 저평가된 이야기 중 하나입니다. 쿠르그(코다구)는 카르나타카 커피 벨트의 핵심 지역으로, 실버 오크, 오렌지나무, 카다멈 식물 아래 그늘 재배로 생산된 커피가 유네스코 생물권 보전 지역 후보로 지정될 만큼 생물 다양성이 풍부한 혼농임업 시스템을 갖추고 있습니다. 리베리카와 에티오피아 아라비카의 교잡종인 S.795 품종은 묵직한 바디감, 낮은 산미, 다크 초콜릿·카다멈·티크 나무의 독특한 풍미를 자랑합니다. 인도는 또한 전설적인 몬수닝 말라바 커피를 생산하는데, 12~16주간 계절풍에 노출시켜 산미를 제거하고 시럽처럼 진하고 숙성된 맛을 만들어냅니다. 오랫동안 이탈리아 에스프레소 블렌드의 숨은 재료로 사용됐지만, 신세대 마이크로 로스터들이 마침내 인도 커피에 싱글 오리진의 자격을 부여하고 있습니다."
+seoDescription: "인도 쿠르그 커피 — 다크 초콜릿, 카다멈, 묵직한 바디감의 유기농 그늘 재배 커피. 몬수닝 말라바 원산지"

@@ -1,0 +1,41 @@
+name: "Sumatra Mandheling"
+name_ko: "수마트라 만델링"
+country: "Indonesia"
+country_ko: "인도네시아"
+continent: "Asia-Pacific"
+coordinates: [2.50, 99.00]
+altitude:
+  min: 1000
+  max: 1500
+harvestMonths: [9, 10, 11, 12, 1, 2, 3, 4]
+processingMethods:
+  - wet-hulled
+mainVarietals:
+  - "Typica"
+  - "Ateng"
+  - "Tim-Tim"
+flavorProfile:
+  primaryNotes:
+    - "Cedar"
+    - "Dark Chocolate"
+    - "Earthy"
+    - "Herb"
+  primaryNotes_ko:
+    - "삼나무"
+    - "다크 초콜릿"
+    - "흙내음"
+    - "허브"
+  acidity: 3
+  body: 10
+  sweetness: 5
+supplyChain:
+  certifications:
+    - fair-trade
+    - organic
+  avgFarmGatePriceUSD: 2.20
+  exporters:
+    - "PT Exportkopi"
+    - "Asosiasi Eksportir Kopi Indonesia"
+heroImage: "/images/origins/indonesia-sumatra.jpg"
+description: "Sumatran Mandheling coffees are among the world's most distinctive, defined by their unique wet-hulled (Giling Basah) processing method. Beans are hulled while still at high moisture content, resulting in characteristic rough, mottled green beans and a flavor profile unlike any other: heavy-bodied, earthy, with notes of cedar and dark chocolate. These are the coffees for those who love depth and intensity over brightness."
+description_ko: "수마트라 만델링은 독특한 웻 헐드(길링 바사) 가공법으로 세계 어디에서도 찾기 어려운 풍미를 만들어냅니다. 아직 수분이 높은 상태에서 외피를 벗겨내는 이 방식은 묵직한 바디감, 흙내음, 삼나무와 다크 초콜릿 풍미를 만들어냅니다. 화사한 산미보다 깊이와 강렬함을 좋아하는 커피 애호가들을 위한 커피입니다."

@@ -1,0 +1,163 @@
+{
+  "site": {
+    "title": "Coffee World",
+    "tagline": "Coffee like wine — from origin to cup"
+  },
+  "nav": {
+    "home": "Home",
+    "origins": "Origins",
+    "supplyChain": "Supply Chain",
+    "ethics": "Ethics",
+    "recommendations": "Recommendations",
+    "cafes": "Café Finder",
+    "encyclopedia": "Encyclopedia",
+    "articles": "Articles",
+    "insights": "AI Insights"
+  },
+  "home": {
+    "hero": {
+      "headline": "Understand Coffee Like Wine",
+      "sub": "Origins · Supply Chain · Fair Trade · Expert Recommendations — objective coffee information for consumers"
+    },
+    "featuredOrigins": "Featured Origins",
+    "topPicks": "Top Picks This Week",
+    "latestArticles": "Latest Articles"
+  },
+  "origins": {
+    "title": "Origins Map",
+    "subtitle": "Explore the world's coffee belt — flavors, altitudes, and harvest seasons",
+    "altitude": "Growing Altitude",
+    "harvest": "Harvest Season",
+    "processing": "Processing Methods",
+    "varietals": "Main Varietals",
+    "certifications": "Certifications",
+    "avgFarmPrice": "Avg Farm Gate Price (USD/lb)"
+  },
+  "supplyChain": {
+    "title": "Coffee Supply Chain",
+    "subtitle": "The journey from farm to cup — and where the money flows",
+    "stages": {
+      "farm": "Farm",
+      "processing": "Processing",
+      "export": "Export",
+      "import": "Import",
+      "roastery": "Roastery",
+      "retail": "Retail",
+      "consumer": "Consumer"
+    }
+  },
+  "ethics": {
+    "title": "Fair Trade & Sustainability",
+    "subtitle": "Great coffee starts with fair and sustainable practices",
+    "certifications": {
+      "fair-trade": "Fair Trade Certified",
+      "organic": "Organic Certified",
+      "rainforest-alliance": "Rainforest Alliance",
+      "direct-trade": "Direct Trade",
+      "bird-friendly": "Bird-Friendly"
+    }
+  },
+  "recommendations": {
+    "title": "Coffee Recommendations",
+    "subtitle": "Objective coffee reviews based on SCA scoring methodology",
+    "score": "Score",
+    "tastingNotes": "Tasting Notes",
+    "acidity": "Acidity",
+    "body": "Body",
+    "sweetness": "Sweetness",
+    "balance": "Balance",
+    "roastLevel": "Roast",
+    "process": "Process",
+    "bestFor": "Best For",
+    "drinkingWindow": "Drinking Window",
+    "recommendedFor": "Recommended For",
+    "priceTier": "Price Tier",
+    "buy": "Buy Now",
+    "scoreLabels": {
+      "exceptional": "Exceptional",
+      "excellent": "Excellent",
+      "verygood": "Very Good",
+      "standard": "Standard"
+    },
+    "roastLabels": {
+      "light": "Light",
+      "light-medium": "Light-Medium",
+      "medium": "Medium",
+      "medium-dark": "Medium-Dark",
+      "dark": "Dark"
+    },
+    "processLabels": {
+      "washed": "Washed",
+      "natural": "Natural",
+      "honey": "Honey",
+      "anaerobic": "Anaerobic",
+      "wet-hulled": "Wet-Hulled"
+    },
+    "priceTierLabels": {
+      "everyday": "Everyday ($)",
+      "premium": "Premium ($$)",
+      "specialty": "Specialty ($$$)",
+      "rare": "Rare ($$$$)"
+    },
+    "brewLabels": {
+      "espresso": "Espresso",
+      "pour-over": "Pour-Over",
+      "cold-brew": "Cold Brew",
+      "french-press": "French Press",
+      "aeropress": "AeroPress",
+      "moka-pot": "Moka Pot"
+    },
+    "forLabels": {
+      "beginners": "Beginners",
+      "milk-drinks": "Milk Drink Lovers",
+      "black-coffee": "Black Coffee",
+      "espresso-lovers": "Espresso Lovers",
+      "fruit-forward": "Fruit-Forward Fans",
+      "chocolate-lovers": "Chocolate Lovers"
+    },
+    "daysPostRoast": "{{min}}-{{max}} days post-roast",
+    "peakDays": "Peak: days {{from}}-{{to}}"
+  },
+  "cafes": {
+    "title": "Café Finder",
+    "subtitle": "Explore global chains and exceptional local cafés",
+    "tabs": {
+      "chains": "Global Chains",
+      "local": "Local Cafés"
+    },
+    "coffeeQuality": "Coffee Quality",
+    "sourcing": "Sourcing Transparency",
+    "atmosphere": "Atmosphere",
+    "valueForMoney": "Value for Money",
+    "waveLabels": {
+      "1st": "1st Wave",
+      "2nd": "2nd Wave",
+      "3rd": "3rd Wave (Specialty)"
+    },
+    "locations": "Locations",
+    "koreaLocations": "Korea Locations",
+    "signatureDrink": "Signature",
+    "transparency": {
+      "very-high": "Very High",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    }
+  },
+  "encyclopedia": {
+    "title": "Coffee Encyclopedia",
+    "subtitle": "Processing, varietals, roasting, brewing — everything about coffee",
+    "categories": {
+      "processing": "Processing",
+      "varietal": "Varietal",
+      "roast": "Roast",
+      "brewing": "Brewing",
+      "certification": "Certification",
+      "general": "General"
+    }
+  },
+  "footer": {
+    "about": "Coffee World provides objective information to help consumers make better coffee choices.",
+    "copyright": "© 2026 Coffee World. All scores follow SCA methodology."
+  }
+}

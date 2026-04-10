@@ -1,0 +1,48 @@
+name: "Da Lat Highlands"
+name_ko: "달랏 고원"
+country: "Vietnam"
+country_ko: "베트남"
+continent: "Asia-Pacific"
+coordinates: [11.94, 108.44]
+altitude:
+  min: 900
+  max: 1500
+harvestMonths: [11, 12, 1, 2, 3]
+processingMethods:
+  - washed
+  - natural
+  - honey
+mainVarietals:
+  - "Catimor"
+  - "Bourbon"
+  - "Typica"
+  - "Robusta (lowland)"
+flavorProfile:
+  primaryNotes:
+    - "Caramel"
+    - "Hazelnut"
+    - "Peach"
+    - "Dark Chocolate"
+  primaryNotes_ko:
+    - "카라멜"
+    - "헤이즐넛"
+    - "복숭아"
+    - "다크 초콜릿"
+  acidity: 5
+  body: 7
+  sweetness: 7
+supplyChain:
+  certifications:
+    - organic
+    - fair-trade
+    - rainforest-alliance
+  avgFarmGatePriceUSD: 1.60
+  exporters:
+    - "Vinacafé Bien Hoa"
+    - "Trung Nguyên Legend"
+    - "Dakman Vietnam"
+    - "Louis Dreyfus (Vietnam)"
+heroImage: "/images/origins/vietnam-dalat.jpg"
+description: "Vietnam is the world's second-largest coffee producer, but that fact is almost entirely written in Robusta — the commodity-grade variety grown at lower elevations and destined for instant coffee and espresso blends. The real story for specialty lovers, however, unfolds high in the Central Highlands around Đà Lạt, the 'City of Eternal Spring,' where Arabica cultivars thrive at 900–1,500 meters above sea level. Here, French colonial-era plantations have evolved into a new wave of craft producers experimenting with honey and natural processing. The result: coffees with a characteristically soft, rounded sweetness — caramel, hazelnut, gentle stone fruit — that reflects the volcanic basalt soils and temperate climate. While Vietnam's specialty Arabica remains overshadowed by its Robusta reputation, forward-thinking importers and local café culture leaders like Phúc Long and The Coffee House are driving a quiet revolution, and Đà Lạt is at its center."
+description_ko: "베트남은 세계 2위 커피 생산국이지만, 그 명성은 거의 전적으로 저지대에서 재배되는 로부스타 덕분입니다. 하지만 스페셜티 애호가들이 주목해야 할 진짜 이야기는 '영원한 봄의 도시' 달랏이 위치한 중앙 고원 지대에 있습니다. 해발 900~1,500m의 화산성 현무암 토양에서 자라는 아라비카 커피는 부드러운 카라멜 단맛, 헤이즐넛, 복숭아 풍미를 지닌 독특한 프로파일을 보여줍니다. 프랑스 식민지 시대 농장에서 시작된 달랏 커피는 이제 허니와 내추럴 가공법을 실험하는 신세대 생산자들에 의해 스페셜티 시장에서 주목받기 시작했습니다. 로부스타 이미지 뒤에 숨겨진 베트남 고원 아라비카의 잠재력이 서서히 발현되고 있습니다."
+seoDescription: "베트남 달랏 고원 커피 — 카라멜, 헤이즐넛, 복숭아 풍미의 중앙 고원 아라비카 스페셜티 커피"

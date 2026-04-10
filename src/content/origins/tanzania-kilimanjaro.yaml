@@ -1,0 +1,47 @@
+name: "Kilimanjaro"
+name_ko: "킬리만자로"
+country: "Tanzania"
+country_ko: "탄자니아"
+continent: "Africa"
+coordinates: [-3.35, 37.33]
+altitude:
+  min: 1400
+  max: 1900
+harvestMonths: [6, 7, 8, 9, 10, 11]
+processingMethods:
+  - washed
+  - natural
+mainVarietals:
+  - "Bourbon"
+  - "Typica"
+  - "Arusha"
+  - "Kent"
+  - "N39"
+flavorProfile:
+  primaryNotes:
+    - "Black Currant"
+    - "Plum"
+    - "Dark Chocolate"
+    - "Juniper Berry"
+  primaryNotes_ko:
+    - "블랙 커런트"
+    - "자두"
+    - "다크 초콜릿"
+    - "주니퍼 베리"
+  acidity: 8
+  body: 6
+  sweetness: 7
+supplyChain:
+  certifications:
+    - fair-trade
+    - organic
+  avgFarmGatePriceUSD: 2.60
+  exporters:
+    - "Tanzania Coffee Board (TCB)"
+    - "KNCU (Kilimanjaro Native Cooperative Union)"
+    - "Sagana Coffee"
+    - "Taylor Winch (Tanzania)"
+heroImage: "/images/origins/tanzania-kilimanjaro.jpg"
+description: "Tanzania's coffee grows in the shadow of Kilimanjaro — literally. The slopes of Africa's highest peak, along with the neighboring Arusha and Moshi districts, have been producing coffee since Jesuit missionaries introduced Bourbon varieties in the 1890s. At 1,400–1,900 meters, the rich volcanic soils of Kilimanjaro's glacial runoff create ideal growing conditions, and the Bourbon and Arusha varietals have adapted over a century to produce a distinctively 'wine-like' profile that sets Tanzania apart from its East African neighbors. Where Kenya's coffees tend toward punchy, fruit-forward brightness, Kilimanjaro coffees lean deeper and more brooding: black currant, plum, juniper, and dark chocolate, with a complexity that rewards slow sipping. The KNCU — Kilimanjaro Native Cooperative Union — founded in 1933, is one of Africa's oldest and most important farmer cooperatives, and continues to be a model for smallholder equity. Tanzania also produces PB (Peaberry) coffee — a natural mutation where the cherry contains a single round bean instead of two flat halves — and Tanzanian PB has become a connoisseur's staple known for its concentrated sweetness and syrupy body."
+description_ko: "탄자니아 커피는 말 그대로 킬리만자로의 그늘 아래에서 자랍니다. 아프리카 최고봉의 사면과 인근 아루샤, 모시 지역에서는 1890년대 예수회 선교사들이 부르봉 품종을 도입한 이래 커피를 재배해왔습니다. 해발 1,400~1,900m, 킬리만자로 빙하 용수가 만들어낸 비옥한 화산성 토양에서 자란 부르봉과 아루샤 품종은 100년 넘게 현지에 적응하며 독자적인 '와인 같은' 풍미를 만들어냈습니다. 케냐 커피가 선명한 산미와 과일향으로 유명하다면, 킬리만자로 커피는 블랙 커런트, 자두, 주니퍼, 다크 초콜릿처럼 더 깊고 복합적인 방향으로 향합니다. 1933년 설립된 KNCU(킬리만자로 원주민 협동조합)는 아프리카에서 가장 오래된 농민 협동조합 중 하나로 소농 평등 모델의 표본이 되고 있습니다. 탄자니아는 체리 안에 두 개 대신 하나의 둥근 원두가 들어가는 피베리(PB) 커피 생산지로도 유명하며, 진한 단맛과 시럽 같은 바디감으로 감식가들의 필수 아이템이 됐습니다."
+seoDescription: "탄자니아 킬리만자로 커피 — 블랙 커런트, 자두, 와인 같은 깊이의 아프리카 스페셜티. 피베리 커피 산지"

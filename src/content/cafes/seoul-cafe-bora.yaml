@@ -1,0 +1,36 @@
+name: "Café Bora"
+type: "chain-local"
+city: "Seoul"
+city_ko: "서울"
+country: "South Korea"
+country_ko: "한국"
+coordinates: [37.5786, 126.9846]
+address: "서울 종로구 자하문로10길 17 (경복궁점)"
+website: "https://cafebora.com"
+instagram: "@cafebora"
+specialties:
+  - "Matcha & Specialty Coffee Fusion"
+  - "Instagram-worthy Drinks"
+  - "Specialty Espresso Base"
+specialties_ko:
+  - "말차 & 스페셜티 커피 퓨전"
+  - "인스타그래머블 음료"
+  - "스페셜티 에스프레소 베이스"
+originSourcing:
+  - "guatemala-antigua"
+  - "colombia-huila"
+priceRange: "$$"
+scores:
+  coffeeQuality: 8.2
+  sourcing: 7.5
+  atmosphere: 9.5
+  valueForMoney: 8.5
+heroImage: "/images/cafes/cafe-bora.jpg"
+description: "Famous for their iconic matcha latte, Café Bora is a beloved Korean café chain that successfully blends traditional Korean aesthetics with specialty coffee culture. Their locations are consistently beautiful, and while coffee isn't their primary focus, the espresso quality is solid and the overall experience is memorable."
+description_ko: "아이코닉 말차 라떼로 유명한 카페 보라는 한국 전통 미학과 스페셜티 커피 문화를 성공적으로 융합한 사랑받는 카페 체인입니다. 공간이 아름답고, 커피가 최우선은 아니지만 에스프레소 품질이 탄탄하며 전체적인 경험이 기억에 남습니다."
+openingHours: "매일 10:00-22:00"
+tags:
+  - "국내 체인"
+  - "경복궁"
+  - "말차"
+  - "인스타그래머블"

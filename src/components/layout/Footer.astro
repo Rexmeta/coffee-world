@@ -1,0 +1,57 @@
+---
+import { t, localePath, type Locale } from '../../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<footer class="bg-roast-900 text-roast-300 mt-20">
+  <div class="max-w-7xl mx-auto px-4 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-2xl">☕</span>
+          <span class="font-display text-xl font-bold text-roast-200">
+            {locale === 'ko' ? '커피 월드' : 'Coffee World'}
+          </span>
+        </div>
+        <p class="text-sm leading-relaxed max-w-xs">
+          {t(locale, 'footer.about')}
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="text-roast-200 font-semibold mb-3 text-sm uppercase tracking-wide">
+          {locale === 'ko' ? '탐색' : 'Explore'}
+        </h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href={localePath('/origins/', locale)} class="hover:text-cream-50 transition-colors">{t(locale, 'nav.origins')}</a></li>
+          <li><a href={localePath('/supply-chain/', locale)} class="hover:text-cream-50 transition-colors">{t(locale, 'nav.supplyChain')}</a></li>
+          <li><a href={localePath('/ethics/', locale)} class="hover:text-cream-50 transition-colors">{t(locale, 'nav.ethics')}</a></li>
+          <li><a href={localePath('/recommendations/', locale)} class="hover:text-cream-50 transition-colors">{t(locale, 'nav.recommendations')}</a></li>
+        </ul>
+      </div>
+
+      <!-- More Links -->
+      <div>
+        <h3 class="text-roast-200 font-semibold mb-3 text-sm uppercase tracking-wide">
+          {locale === 'ko' ? '더 보기' : 'More'}
+        </h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href={localePath('/cafes/', locale)} class="hover:text-cream-50 transition-colors">{t(locale, 'nav.cafes')}</a></li>
+          <li><a href={localePath('/encyclopedia/', locale)} class="hover:text-cream-50 transition-colors">{t(locale, 'nav.encyclopedia')}</a></li>
+          <li><a href={localePath('/articles/', locale)} class="hover:text-cream-50 transition-colors">{t(locale, 'nav.articles')}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-roast-800 mt-8 pt-6 text-xs text-roast-500">
+      {t(locale, 'footer.copyright')}
+    </div>
+  </div>
+</footer>

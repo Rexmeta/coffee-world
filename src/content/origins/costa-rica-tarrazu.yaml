@@ -1,0 +1,49 @@
+name: "Tarrazú"
+name_ko: "타라주"
+country: "Costa Rica"
+country_ko: "코스타리카"
+continent: "Americas"
+coordinates: [9.60, -83.90]
+altitude:
+  min: 1200
+  max: 1900
+harvestMonths: [11, 12, 1, 2, 3]
+processingMethods:
+  - washed
+  - honey
+  - natural
+mainVarietals:
+  - "Caturra"
+  - "Catuaí"
+  - "Villa Sarchi"
+  - "Typica"
+  - "SL28"
+flavorProfile:
+  primaryNotes:
+    - "Peach"
+    - "Red Apple"
+    - "Brown Sugar"
+    - "Citrus Zest"
+  primaryNotes_ko:
+    - "복숭아"
+    - "홍사과"
+    - "흑설탕"
+    - "시트러스 껍질"
+  acidity: 8
+  body: 6
+  sweetness: 8
+supplyChain:
+  certifications:
+    - fair-trade
+    - organic
+    - rainforest-alliance
+  avgFarmGatePriceUSD: 3.40
+  exporters:
+    - "Coopetarrazú"
+    - "CAFCAS (Cooperativa Agrícola y de Servicios Múltiples)"
+    - "Volcafé Costa Rica"
+    - "Exclusive Coffees"
+heroImage: "/images/origins/costa-rica-tarrazu.jpg"
+description: "Tarrazú is Costa Rica's most celebrated coffee appellation — and for good reason. Perched in the Cordillera de Talamanca at 1,200–1,900 meters, this small mountainous region south of San José produces coffees with a clarity and brightness that consistently rank among the world's finest. Costa Rica made a bold legislative move in 1989, banning Robusta cultivation entirely: every bean grown in the country is Arabica. This, combined with strict quality controls from the Instituto del Café de Costa Rica (ICAFE), means even commodity-grade Costa Rican coffee exceeds the standards of many countries' specialty tiers. Tarrazú's most exciting development is the honey and natural processing revolution: the region pioneered the 'white honey,' 'yellow honey,' 'red honey,' and 'black honey' processing spectrum, creating a uniquely Costa Rican language of flavor manipulation that the specialty world has embraced globally. The Villa Sarchi varietal — an endemic mutation found only in Costa Rica — adds yet another dimension to the country's singular coffee identity."
+description_ko: "타라주는 코스타리카에서 가장 명성 높은 커피 산지입니다. 산호세 남쪽 탈라만카 산맥에 위치한 이 작은 고원 지역은 해발 1,200~1,900m에서 세계 정상급의 투명함과 화사한 산미를 지닌 커피를 생산합니다. 코스타리카는 1989년 로부스타 재배를 법으로 전면 금지했습니다 — 자국에서 생산되는 모든 커피는 아라비카입니다. 여기에 ICAFE의 엄격한 품질 관리가 더해져 코스타리카의 일반 등급 커피조차 다른 나라 스페셜티 수준을 웃돕니다. 타라주의 가장 흥미로운 혁신은 허니 가공법의 다양화입니다. '화이트 허니', '옐로 허니', '레드 허니', '블랙 허니'로 이어지는 스펙트럼은 코스타리카만의 독자적인 풍미 언어로 스페셜티 커피 세계에 자리잡았습니다. 코스타리카에서만 발견되는 빌라 사르치 품종은 이 지역 커피의 독보적인 정체성을 더욱 강화합니다."
+seoDescription: "코스타리카 타라주 커피 — 복숭아, 홍사과, 화사한 산미의 전 세계가 인정한 중미 최고 스페셜티 커피"

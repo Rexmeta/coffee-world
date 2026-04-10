@@ -1,0 +1,40 @@
+name: "Antigua"
+name_ko: "안티과"
+country: "Guatemala"
+country_ko: "과테말라"
+continent: "Americas"
+coordinates: [14.56, -90.73]
+altitude:
+  min: 1500
+  max: 1700
+harvestMonths: [12, 1, 2, 3]
+processingMethods:
+  - washed
+mainVarietals:
+  - "Bourbon"
+  - "Caturra"
+  - "Catuaí"
+flavorProfile:
+  primaryNotes:
+    - "Dark Chocolate"
+    - "Smoky"
+    - "Brown Sugar"
+    - "Spice"
+  primaryNotes_ko:
+    - "다크 초콜릿"
+    - "스모키"
+    - "흑설탕"
+    - "스파이스"
+  acidity: 6
+  body: 8
+  sweetness: 7
+supplyChain:
+  certifications:
+    - fair-trade
+    - organic
+  avgFarmGatePriceUSD: 2.50
+  exporters:
+    - "Anacafé"
+heroImage: "/images/origins/guatemala-antigua.jpg"
+description: "Antigua is one of the world's most iconic coffee regions, nestled between three volcanoes — Agua, Acatenango, and Fuego. The volcanic soil, low humidity, and cool nights create a unique environment that produces coffees with a full body, rich chocolate character, and a pleasant spicy complexity. The active Fuego volcano periodically deposits fresh mineral-rich ash, continuously enriching the soil."
+description_ko: "안티과는 아과, 아카테낭고, 푸에고 세 화산 사이에 위치한 세계에서 가장 상징적인 커피 산지입니다. 화산 토양, 낮은 습도, 서늘한 밤이 만들어내는 특유의 환경은 풍부한 바디감과 진한 초콜릿 캐릭터, 독특한 스파이시 복합미를 지닌 커피를 만들어냅니다. 활화산 푸에고가 주기적으로 뿌려주는 화산재가 토양을 끊임없이 풍요롭게 합니다."
